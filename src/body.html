@@ -1,0 +1,884 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="m-g" viewBox="0 0 16 16"><path fill="currentColor" d="M2 14c1-4 2-6 3-9 .6 3 .9 5 1 9zM6 14c.8-5 2-8 3-11 .8 3.5 1 7 .6 11zM10 14c.6-3 1.6-5 3.2-7-.2 2.6-.6 4.8-1.4 7z"/></symbol>
+<symbol id="m-w" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M1.5 6.5c2-2 3.5-2 5 0s3 2 5 0 2.5-1.6 3 0M1.5 11.5c2-2 3.5-2 5 0s3 2 5 0 2.5-1.6 3 0"/></symbol>
+<symbol id="m-f" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M2 14 12.5 2.5M12.5 2.5c1.5 2.5 1.5 6 1.2 8.5"/><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M13.7 11c0 1.6-1.6 1.9-2.2.8"/><circle cx="4" cy="11.8" r="1.2" fill="currentColor"/></symbol>
+<symbol id="m-r" viewBox="0 0 16 16"><path fill="currentColor" d="M2 13.5 3.5 7 7 3.5l4.5 1 2.8 4-1 5z"/><path fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.1" d="M7 6.5 8.5 9l-1.5 2 1 2"/></symbol>
+<symbol id="m-h" viewBox="0 0 16 16"><circle cx="8" cy="6.5" r="5" fill="currentColor"/><rect x="7" y="10" width="2" height="5" rx=".6" fill="#7a5230"/></symbol>
+<symbol id="m-u" viewBox="0 0 16 16"><path fill="currentColor" d="M1 14.5C1 7 4 2.5 8 2.5S15 7 15 14.5z"/><path fill="#111" fill-opacity=".55" d="M4.5 14.5c0-4 1.5-6.5 3.5-6.5s3.5 2.5 3.5 6.5z"/></symbol>
+<symbol id="m-x" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 8.2c0-.8.9-1 1.4-.5.8.8.2 2.2-1 2.4-1.8.3-3-1.4-2.4-3 .8-2 3.5-2.4 5-.9 1.8 1.8 1.1 5-1.3 6-2.7 1.1-5.8-.6-6.2-3.5"/></symbol>
+<symbol id="m-c" viewBox="0 0 16 16"><path fill="currentColor" d="M4.2 1.8 6.4 4.4 5 6.3c.8 1.8 2.3 3.3 4.1 4.1l1.9-1.4 2.6 2.2-1 2.3C7.4 13.6 2.4 8.6 2 3.3z"/></symbol>
+<symbol id="m-d" viewBox="0 0 16 16"><path fill="currentColor" d="M8 1 9.6 5.8 15 6.2 10.8 9.4 12.2 15 8 12 3.8 15 5.2 9.4 1 6.2 6.4 5.8z"/><circle cx="8" cy="8.4" r="2" fill="#fff" fill-opacity=".7"/></symbol>
+<symbol id="m-v" viewBox="0 0 16 16"><ellipse cx="5" cy="10.5" rx="2" ry="3" fill="currentColor"/><ellipse cx="11" cy="5.5" rx="2" ry="3" fill="currentColor"/></symbol>
+<symbol id="m-o" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><rect x="7" y="3.4" width="2" height="6" rx="1" fill="#fff"/><circle cx="8" cy="11.8" r="1.1" fill="#fff"/></symbol>
+<symbol id="m-p" viewBox="0 0 16 16"><rect x="2" y="6.5" width="12" height="8" rx="1" fill="currentColor"/><rect x="1.5" y="4.5" width="13" height="3" rx=".8" fill="currentColor"/><rect x="7.2" y="4.5" width="1.6" height="10" fill="#fff" fill-opacity=".75"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M8 4.5C6.5 1.8 4 2 4.5 3.6 5 4.6 8 4.5 8 4.5s3 .1 3.5-.9C12 2 9.5 1.8 8 4.5"/></symbol>
+<symbol id="m-e" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 13 12 4M6 3.6h6.4V10"/></symbol>
+<symbol id="m-b" viewBox="0 0 16 16"><path fill="currentColor" d="M8 1.5c2.8 0 5 4.4 5 7.6 0 3.2-2.2 5.4-5 5.4S3 12.3 3 9.1C3 5.9 5.2 1.5 8 1.5z"/><circle cx="6.4" cy="8" r="1.1" fill="#fff" fill-opacity=".7"/><circle cx="9.6" cy="10.8" r=".9" fill="#fff" fill-opacity=".7"/></symbol>
+<symbol id="m-repel" viewBox="0 0 16 16"><rect x="6" y="1" width="4" height="2.2" rx=".6" fill="currentColor"/><rect x="7.2" y="3" width="1.6" height="1.6" fill="currentColor"/><path fill="currentColor" d="M4.6 6.2c0-1 .8-1.8 1.8-1.8h3.2c1 0 1.8.8 1.8 1.8V14c0 .6-.4 1-1 1H5.6c-.6 0-1-.4-1-1z"/><rect x="5.8" y="7.6" width="4.4" height="4.2" rx=".6" fill="#fff" fill-opacity=".85"/><path stroke="currentColor" stroke-width="1.2" stroke-linecap="round" d="M7 9.7h2"/><path fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" d="M11.6 2c1 0 1.8.5 2.4 1.2M12 .8c.9-.2 1.9 0 2.7.7"/></symbol>
+<symbol id="m-mag" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="3.6" d="M3.6 2v6.4a4.4 4.4 0 0 0 8.8 0V2"/><path stroke="#B8C1CC" stroke-width="3.6" d="M3.6 1.2v3M12.4 1.2v3"/></symbol>
+<symbol id="m-2" viewBox="0 0 16 16"><path fill="currentColor" d="M1 14c.8-3.4 1.6-5.2 2.4-7.6.5 2.6.8 4.4.8 7.6zM4.4 14c.7-4.2 1.6-6.8 2.6-9.4.7 3 .9 6 .5 9.4zM8.6 14c.8-3.4 1.6-5.2 2.4-7.6.5 2.6.8 4.4.8 7.6zM12 14c.6-3 1.4-5 2.6-6.6-.1 2.4-.4 4.4-1.1 6.6z"/><text x="16" y="5.6" text-anchor="end" font-size="6.2" font-weight="700" fill="currentColor" font-family="sans-serif">×2</text></symbol>
+<symbol id="m-s" viewBox="0 0 16 16"><path fill="currentColor" d="M4 15c.8-3.6 1.6-5.4 2.6-8 .6 2.8.8 4.8.7 8zM7.6 15c.6-3 1.4-5 2.6-6.8-.1 2.6-.5 4.6-1.2 6.8z"/><path fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" d="M2.2 6.2 1 4.6M3.6 4.4 3 2.4M12.4 4.4 13 2.4M13.8 6.2 15 4.6M8 3.4V1.4"/></symbol>
+<symbol id="m-q" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M1.5 12.5c2-2 3.5-2 5 0s3 2 5 0 2.5-1.6 3 0"/><ellipse cx="8" cy="6" rx="5.5" ry="2.4" fill="none" stroke="currentColor" stroke-width="1.3"/><ellipse cx="8" cy="6" rx="2.2" ry=".9" fill="currentColor"/></symbol>
+<symbol id="m-j" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M1.5 8.5 9.5 1.2M9.5 1.2c1.1 1.8 1.2 3.8 1 5.6"/><ellipse cx="10.5" cy="12.4" rx="5" ry="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><ellipse cx="10.5" cy="12.4" rx="1.9" ry=".8" fill="currentColor"/></symbol>
+<symbol id="m-k" viewBox="0 0 16 16"><path fill="currentColor" d="M3.4 13.5a2.9 2.9 0 0 1-.4-5.8 3.6 3.6 0 0 1 6.8-1.6A3 3 0 0 1 14 8.8a2.4 2.4 0 0 1-.9 4.7z"/><circle cx="2" cy="4" r="1" fill="currentColor"/><circle cx="13.6" cy="3.6" r=".8" fill="currentColor"/></symbol>
+<symbol id="m-y" viewBox="0 0 16 16"><path fill="currentColor" d="M1 7.4c2.4-.4 4.4.2 6 1.6.4-.6 1-.9 1.6-.9.7 0 1.2.3 1.6.9 1.6-1.4 3.6-2 5.8-1.6-2 .8-3.6 2-4.6 3.6l-1.6.4-.6 1.6-1.2-1.6-1.6-.4C5.4 9.4 3.4 8.2 1 7.4z" fill-opacity=".85"/><path stroke="currentColor" stroke-width="1" d="M1 15h14" stroke-dasharray="2 1.4"/></symbol>
+<symbol id="m-t" viewBox="0 0 16 16"><path fill="currentColor" d="M1 15c0-3.6 1.4-6 3-7.4C3.6 4.8 5.4 2 8 2s4.4 2.8 4 5.6c1.6 1.4 3 3.8 3 7.4z"/><path fill="#111" fill-opacity=".55" d="M5.4 15c0-2.6 1.1-4.6 2.6-4.6s2.6 2 2.6 4.6z"/></symbol>
+<symbol id="m-z" viewBox="0 0 16 16"><rect x="3" y="4.5" width="10" height="10" rx="2" fill="currentColor"/><circle cx="8" cy="9.5" r="3" fill="#fff" fill-opacity=".85"/><circle cx="8" cy="9.5" r="1.2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" d="M5.2 2.6a4 4 0 0 1 5.6 0M3.6 1.2a6.2 6.2 0 0 1 8.8 0"/></symbol>
+<symbol id="m-a" viewBox="0 0 16 16"><path fill="currentColor" d="M8 1c.6 2.2 2.6 3 3.6 5 .8 1.6.4 3-.2 3.6.2-1.4-.4-2.4-1.2-2.8.4 1.8-.6 3.4-2.2 3.8.8-1 .8-2.4 0-3.4-.6 1.2-2 1.8-2.4 3.2-.4-1.2-.2-2.6.6-3.8C5 8.2 4.4 9.6 4.6 11c-1.2-1.4-1.6-3.6-.4-5.6C5.4 3.6 7.4 3 8 1z"/><ellipse cx="8" cy="13.4" rx="5.4" ry="1.6" fill="currentColor" fill-opacity=".55"/></symbol>
+<symbol id="m-n" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" d="M3.8 12.2 12.2 3.8"/></symbol>
+</defs></svg>
+<div class="app v-home" id="app">
+  <section class="home" id="home">
+    <header class="hero">
+      <div class="shell-top"><span class="lens" aria-hidden="true"></span><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="brand"><h1>Origin Dex</h1><div class="save busy" id="save"><i></i><span>Loading your progress…</span></div></div></div>
+      <div class="total" id="total"></div>
+    </header>
+    <div id="resume"></div>
+    <h2 class="sec">Pick a generation</h2>
+    <nav id="gennav" class="gens" aria-label="Generations"></nav>
+    <h2 class="sec">Tools</h2>
+    <div class="toolrow">
+      <button type="button" class="tool" id="feebas-open"><b>Feebas finder</b><span>Route 119 · Ruby / Sapphire / Emerald</span></button>
+      <button type="button" class="tool" id="feebas4-open"><b>Feebas tiles</b><span>Mt. Coronet · Diamond / Pearl / Platinum</span></button>
+      <button type="button" class="tool" id="honey-open"><b>Honey trees</b><span>Sinnoh map, spawns and Munchlax trees</span></button>
+      <button type="button" class="tool" id="backup"><b>Backup / restore</b><span>Move your progress between devices</span></button>
+    </div>
+  </section>
+  <section class="genview" id="genview">
+    <div class="top">
+      <div class="t"><div class="eyebrow" id="g-eyebrow"></div><h2 id="g-title"></h2><p id="g-sub"></p></div>
+      <div class="meters" id="g-meter"></div>
+    </div>
+    <nav id="dexnav" aria-label="Dexes"></nav>
+  </section>
+  <main class="main" id="main">
+    <div class="top">
+      <div class="t">
+        <div class="eyebrow" id="eyebrow"></div>
+        <h2 id="title"></h2>
+        <p id="sub"></p>
+      </div>
+      <div class="meters" id="meters"></div>
+    </div>
+    <div class="tools">
+      <div class="seg filt" role="group" aria-label="Show">
+        <button type="button" data-f="all" id="f-all">All</button>
+        <button type="button" data-f="need" id="f-need">Missing</button>
+        <button type="button" data-f="have" id="f-have">Caught</button>
+      </div>
+      <input class="search" id="q" type="search" placeholder="Find a Pokémon" autocomplete="off">
+    </div>
+    <details class="key" id="key"><summary>How it works · icon key</summary>
+      <p class="hint" id="hint"></p>
+      <div class="legend" id="legend"></div>
+      <button class="more" type="button" id="bulk">Mark all…</button>
+      <div id="confirm"></div>
+    </details>
+    <div id="boxes" class="boxes"></div>
+  </main>
+  <nav class="dexbar" id="dexbar" aria-label="Navigation" hidden>
+    <button type="button" id="nb-back" class="backbtn" aria-label="Back"><b aria-hidden="true">‹</b><span>Back</span></button>
+    <button type="button" id="nb-pick" class="pick"><span id="nb-name"></span><small id="nb-sub"></small></button>
+    <button type="button" id="nb-boxes">Boxes</button>
+    <button type="button" id="nb-top" aria-label="Back to top">↑</button>
+  </nav>
+</div>
+<div class="detail" id="detail" hidden>
+  <div class="dsheet" role="dialog" aria-modal="true" aria-labelledby="d-name">
+    <button type="button" class="dclose" id="d-close" aria-label="Close">✕</button>
+    <div id="d-body"></div>
+  </div>
+</div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(function(){
+const D = JSON.parse(document.getElementById('data').textContent);
+const DEX = D.dex, MONS = D.mons, COLS = D.cols;
+const byId = Object.fromEntries(DEX.map(d => [d.id, d]));
+const $ = id => document.getElementById(id);
+const LS_KEY = 'origin-dex:v1';
+
+// ---------- progress state ----------
+const prog = {};            // dexId -> {r:Set, s:Set}
+const dirty = new Set();    // dexIds waiting to be saved
+let inflight = null, col = null, saveTimer = null;
+// Switch-era dexes start complete, except their trade boxes (keys starting t:)
+function fresh(d){ return { r: new Set(d.done ? d.e.map(x => x[1]).filter(k => !k.startsWith('t:')) : []), s: new Set() }; }
+function P(d){ return prog[d.id] || (prog[d.id] = fresh(d)); }
+const K = d => d.shiny ? 's' : 'r';      // the shiny dex tracks shinies; every other dex tracks regular catches
+// cross-gen dexes: r = evolved with that origin, s = pre-evolution set aside (holding)
+const S = d => P(d)[K(d)];
+function fromRaw(d, raw){ const valid = new Set(d.e.map(x=>x[1]));
+  return { r: new Set((raw.r||[]).filter(k=>valid.has(k))), s: new Set((raw.s||[]).filter(k=>valid.has(k))) }; }
+function toRaw(p){ return { r: [...p.r], s: [...p.s] }; }
+
+try { const raw = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
+  for (const id in raw) if (byId[id]) prog[id] = fromRaw(byId[id], raw[id]); } catch(e) {}
+function saveLocal(){ try { const o = {}; for (const id in prog) o[id] = toRaw(prog[id]); localStorage.setItem(LS_KEY, JSON.stringify(o)); } catch(e) {} }
+
+function status(kind, text){ const el = $('save'); el.className = 'save ' + kind; el.querySelector('span').textContent = text; }
+
+function markDirty(id){ dirty.add(id); saveLocal(); if (!col) return; status('busy', 'Saving…');
+  clearTimeout(saveTimer); saveTimer = setTimeout(flush, 700); }
+async function flush(){
+  if (inflight || !col) return;
+  while (dirty.size){
+    const id = dirty.values().next().value; dirty.delete(id);
+    inflight = id;
+    try { await col.doc(id).set(Object.assign(toRaw(P(byId[id])), { t: Date.now() })); }
+    catch(e){ inflight = null; status('local', 'Couldn’t save to your account. Saved on this device.'); return; }
+    inflight = null;
+  }
+  status('', 'Saved to your account');
+}
+
+async function connect(){
+  const c = window.claude;
+  if (!c || !c.use){ status('local', 'Saved on this device'); return; }
+  const [db, user] = await Promise.all([c.use('db'), c.use('user')]);
+  const uid = user ? await user.id() : null;
+  if (!db || !uid){ status('local', 'Saved on this device'); return; }
+  col = db.collection('data/users/' + uid);
+  let first = true;
+  col.onSnapshot(snap => {
+    const seen = new Set();
+    for (const doc of snap.docs){
+      const d = byId[doc.id]; if (!d) continue; seen.add(doc.id);
+      if (dirty.has(doc.id) || inflight === doc.id) continue;
+      prog[doc.id] = fromRaw(d, doc.data() || {});
+    }
+    if (first){ first = false;
+      // carry anything recorded on this device before the account copy existed
+      for (const id in prog) if (!seen.has(id)){ const p = prog[id], f = fresh(byId[id]);
+        if (p.r.size !== f.r.size || p.s.size) dirty.add(id); }
+      if (dirty.size) flush(); else status('', 'Saved to your account');
+    }
+    saveLocal(); render();
+  }, () => status('local', 'Saved on this device'));
+}
+
+// ---------- view state ----------
+const ui = { view: 'home', gen: null, dex: null, last: null, mode: 'r', f: 'all', q: '', confirm: null };
+try { const v = JSON.parse(localStorage.getItem(LS_KEY + ':ui') || '{}'); Object.assign(ui, { mode: v.mode || 'r', f: v.f || 'all' }); if (v.dex && byId[v.dex]) ui.last = v.dex; } catch(e) {}
+function saveUi(){ try { localStorage.setItem(LS_KEY + ':ui', JSON.stringify({ mode: ui.mode, f: ui.f, dex: ui.dex || ui.last })); } catch(e) {} }
+
+// The main menu: one entry per generation, each holding its dexes (regional ones first, National last, then the
+// cross-gen evolution list for that origin). To add a dex, add it to dexdata.json and list its id here.
+const GENS = [
+  { id:'g1', num:'1', name:'Generation 1', games:'Red · Blue · Yellow', color:'#E3350D', spr:['1','4','7'], dex:['rby','x-rby'] },
+  { id:'g2', num:'2', name:'Generation 2', games:'Gold · Silver · Crystal', color:'#C9A227', spr:['152','155','158'], dex:['gsc','gsc-nat','x-gsc'] },
+  { id:'g3', num:'3', name:'Generation 3', games:'Ruby · Sapphire · Emerald · FireRed · LeafGreen', color:'#1E9E6B', spr:['252','255','258'], dex:['e-hoenn','frlg-kanto','gba-nat','x-g3'],
+    tools:[['feebas-open','Feebas finder','Route 119 · Ruby / Sapphire / Emerald']] },
+  { id:'g4', num:'4', name:'Generation 4', games:'Diamond · Pearl · Platinum · HeartGold · SoulSilver', color:'#7B6FB5', spr:['387','390','393'], dex:['pt-sinnoh','hgss-johto','ds-nat','x-g4'],
+    tools:[['feebas4-open','Feebas tiles','Mt. Coronet · Diamond / Pearl / Platinum'],['honey-open','Honey trees','Sinnoh map, spawns and Munchlax trees']] },
+  { id:'g5', num:'5', name:'Generation 5', games:'Black · White · Black 2 · White 2', color:'#7F8794', spr:['495','498','501'], dex:['bw-unova','b2w2-unova','g5-nat','x-g5'] },
+  { id:'g6', num:'6', name:'Generation 6', games:'X · Y · Omega Ruby · Alpha Sapphire', color:'#2563EB', spr:['650','653','656'], dex:['kalos-central','kalos-coastal','kalos-mountain','oras-hoenn','g6-nat','x-g6'] },
+  { id:'g7', num:'7', name:'Generation 7', games:'Sun · Moon · Ultra Sun · Ultra Moon · Let’s Go', color:'#F59E0B', spr:['722','725','728'], dex:['sm-alola','usum-alola','g7-nat','x-g7','x-lgpe'] },
+  { id:'g8', num:'8', name:'Generation 8', games:'Sword · Shield · Brilliant Diamond · Shining Pearl · Legends: Arceus', color:'#E4007F', spr:['810','813','816'], dex:['swsh-galar','swsh-ioa','swsh-ct','bdsp-sinnoh','bdsp-nat','pla-hisui','x-galar','x-bdsp','x-hisui'] },
+  { id:'g9', num:'9', name:'Generation 9', games:'Scarlet · Violet · Legends: Z-A', color:'#F26B21', spr:['906','909','912'], dex:['sv-paldea','sv-kitakami','sv-blueberry','za-lumiose','za-hyperspace','x-paldea','x-za'] },
+  { id:'shiny', num:'★', name:'Shiny Dex', games:'One National dex, every species and form', color:'#D9A400', spr:['130','6','384'], shiny:true, dex:['shiny-nat'] },
+];
+{ const used = new Set(GENS.flatMap(g => g.dex)); const rest = DEX.filter(d => !used.has(d.id)).map(d => d.id);
+  if (rest.length) GENS.push({ id:'other', num:'+', name:'More dexes', games:'', color:'#7F8794', spr:[], dex:rest });
+  for (const g of GENS) g.dex = g.dex.filter(id => byId[id]); }
+const GEN = Object.fromEntries(GENS.map(g => [g.id, g]));
+const genOf = {}; for (const g of GENS) for (const id of g.dex) genOf[id] = g.id;
+const dexTitle = d => d.cross ? d.name + ' origin' : d.name + ' Dex';
+
+const pad = n => String(n).padStart(n > 999 ? 4 : 3, '0');
+const pct = (a, b) => b ? (100 * a / b) : 0;
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function spriteStyle(i, shiny){
+  const x = (i % COLS) * 64, y = Math.floor(i / COLS) * 64;
+  return `background-image:url(${shiny ? 'shiny.webp' : 'reg.webp'});background-size:calc(var(--spr) * ${COLS}) auto;` +
+         `background-position:calc(var(--spr) * -${x/64}) calc(var(--spr) * -${y/64})`;
+}
+
+function genCount(g){ let a = 0, b = 0; for (const id of g.dex){ const d = byId[id]; if (d.cross) continue; a += S(d).size; b += d.e.length; } return [a, b]; }
+function dexCard(d, cur){ const set = S(d), n = d.e.length, done = set.size === n, held = d.cross ? P(d).s.size : 0;
+  return `<button type="button" class="pdex${cur ? ' cur' : ''}${done ? ' done' : ''}" data-dex="${d.id}">
+    <span class="n">${d.shiny ? '★ ' : ''}${esc(dexTitle(d))}</span><span class="c">${done ? '✓ ' : ''}${set.size}/${n}${held ? ` · ${held} held` : ''}</span>
+    <span class="g">${esc(d.cross ? d.sub.split(' — ')[0] + ' · evolutions this origin never had' : d.sub)}</span>
+    <span class="bar${d.shiny ? ' sh' : ''}"><b style="width:${pct(set.size, n)}%"></b></span></button>`; }
+function renderSide(){
+  let tr = 0, ts = 0, tt = 0, sn = 0;
+  for (const d of DEX){ const set = S(d), n = d.e.length;
+    if (d.shiny){ ts = set.size; sn = n; } else if (!d.cross){ tr += set.size; tt += n; } }
+  $('total').innerHTML = `<div><b>${tr.toLocaleString()}</b><span>Caught · ${Math.round(pct(tr, tt))}% of ${tt.toLocaleString()}</span></div>
+    <div><b>${ts.toLocaleString()}</b><span>★ Shinies of ${sn.toLocaleString()}</span></div>`;
+  if (ui.view === 'home'){
+    $('gennav').innerHTML = GENS.map(g => { const [a, b] = genCount(g), done = b && a === b, n = g.dex.filter(id => !byId[id].cross).length;
+      return `<button type="button" class="gcard${done ? ' done' : ''}" data-gen="${g.id}" style="--g:${g.color}">
+        <span class="gnum">${g.num}</span>
+        <span class="gt"><b>${esc(g.name)}</b><small>${esc(g.games)}</small></span>
+        <span class="gspr" aria-hidden="true">${g.spr.filter(k => MONS[k]).map(k => `<i style="${spriteStyle(g.shiny ? MONS[k].j : MONS[k].i, !!g.shiny)}"></i>`).join('')}</span>
+        <span class="gc">${done ? '✓ ' : ''}${a.toLocaleString()}/${b.toLocaleString()} <em>· ${n} ${n === 1 ? 'dex' : 'dexes'}</em></span>
+        <span class="bar${g.shiny ? ' sh' : ''}"><b style="width:${pct(a, b)}%"></b></span></button>`; }).join('');
+    const l = byId[ui.last];
+    $('resume').innerHTML = l ? `<button type="button" class="resume" data-dex="${l.id}" style="--g:${GEN[genOf[l.id]].color}"><span class="eyebrow">Pick up where you left off</span>
+      <b>${esc(dexTitle(l))}</b><small>${esc(GEN[genOf[l.id]].name)} · ${S(l).size}/${l.e.length}</small><i aria-hidden="true">›</i></button>` : '';
+  }
+  if (ui.view === 'gen') renderGen();
+}
+function renderGen(){ const g = GEN[ui.gen] || GENS[0], [a, b] = genCount(g);
+  $('g-eyebrow').textContent = g.shiny ? 'All generations' : g.name;
+  $('g-title').textContent = g.shiny ? 'Shiny Dex' : 'Choose a Pokédex';
+  $('g-sub').textContent = g.games;
+  $('g-meter').innerHTML = `<div class="meter"><div class="l"><span>${g.shiny ? '★ Shiny caught' : 'Caught in this generation'}</span><span>${Math.round(pct(a, b))}%</span></div>
+    <div class="v">${a.toLocaleString()}<small> / ${b.toLocaleString()}</small></div><div class="bar${g.shiny ? ' sh' : ''}"><b style="width:${pct(a, b)}%"></b></div></div>`;
+  const main = g.dex.map(id => byId[id]).filter(d => !d.cross), cross = g.dex.map(id => byId[id]).filter(d => d.cross);
+  $('dexnav').innerHTML = `<div class="plist big">${main.map(d => dexCard(d, d.id === ui.last)).join('')}</div>` +
+    (cross.length ? `<h3 class="pgroup">Cross-gen evolutions</h3><div class="plist">${cross.map(d => dexCard(d, d.id === ui.last)).join('')}</div>` : '') +
+    (g.tools ? `<h3 class="pgroup">Tools</h3><div class="toolrow">${g.tools.map(([id, t, sub]) => `<button type="button" class="tool" data-tool="${id}"><b>${t}</b><span>${sub}</span></button>`).join('')}</div>` : '');
+}
+
+function visible(d){
+  const set = S(d), q = ui.q.trim().toLowerCase();
+  return d.e.filter(([num, k, note, , ref, who]) => {
+    if (ui.f === 'need' && set.has(k)) return false;
+    if (ui.f === 'have' && !set.has(k)) return false;
+    if (q){ const m = MONS[ref || k]; if (!(m.n.toLowerCase().includes(q) || (note || '').toLowerCase().includes(q) || (who || '').toLowerCase().includes(q) || (m.f || '').toLowerCase().includes(q) || String(num) === q)) return false; }
+    return true;
+  });
+}
+
+// Boxes of 30 in three runs, each starting on a fresh box: main species, extra forms (Unown B–Z, female
+// differences…), then in-game trades and NPC gifts.
+function sections(d){ if (d._sec) return d._sec;
+  const L = d.e.length, fs = d.fs ?? L, ts = d.ts ?? L, out = [];
+  for (const [a, b, name] of [[0, fs, 'Box'], [fs, ts, 'Forms'], [ts, L, 'Trades']])
+    for (let i = a, j = 1; i < b; i += 30, j++) out.push([i, Math.min(b, i + 30), `${name} ${j}`]);
+  return d._sec = out; }
+function boxOf(d, pos){ return sections(d).findIndex(([a, b]) => pos >= a && pos < b); }
+function boxRange(d, box){ return sections(d)[box]; }
+
+function renderMain(){
+  if (ui.view !== 'dex') return;
+  const d = byId[ui.dex] || DEX[0], p = P(d), set = S(d), n = d.e.length, sh = !!d.shiny;
+  $('eyebrow').textContent = d.cross ? 'Cross-gen evolutions · by origin' : sh ? 'All generations · Shiny living dex' : GEN[genOf[d.id]].name + (d.nat ? ' · National' : ' · Regional');
+  $('title').textContent = dexTitle(d);
+  const species = d.fs ?? new Set(d.e.map(x => x[0])).size, trades = d.ts != null ? n - d.ts : 0;
+  const waiting = d.e.filter(x => x[3]).length;
+  $('sub').textContent = d.cross ? `${d.sub} · ${n} evolutions it never had` + (waiting ? `, ${waiting} waiting on a future game` : '')
+    : `${d.sub} · ${species} Pokémon` + (n - trades > species ? `, ${n - trades} with forms` : '') + (trades ? `, plus ${trades} in-game trades` : '');
+  $('meters').innerHTML = `
+    <div class="meter"><div class="l"><span>${sh ? '★ Shiny caught' : d.cross ? 'Evolved · <em class="held">' + P(d).s.size + ' holding</em>' : 'Caught'}</span><span>${Math.round(pct(set.size, n))}%</span></div>
+      <div class="v">${set.size}<small> / ${n}</small></div><div class="bar${sh ? ' sh' : ''}"><b style="width:${pct(set.size, n)}%"></b></div></div>`;
+  for (const b of document.querySelectorAll('.filt button')) b.setAttribute('aria-pressed', b.dataset.f === ui.f);
+  $('hint').textContent = `${d.cross ? 'Hold any entry for details. Tap once when you’re holding the pre-evolution with this origin, again when it’s evolved. Rows tagged Wait have no game that can do it yet.' : `Tap a Pokémon to mark it ${sh ? 'shiny-caught' : 'caught'}. Boxes hold 30, like Pokémon HOME. Hold (or right-click) any Pokémon for where to find it, catch rate and warnings.`}`;
+
+  $('legend').innerHTML = methodLegend(d);
+  const list = visible(d), mk = K(d);
+  const host = $('boxes'); host.className = 'boxes m-' + mk;
+  if (!list.length){ host.innerHTML = `<p class="empty">${ui.q ? 'No Pokémon match that search in this dex.' : ui.f === 'need' ? 'Nothing missing here. This one is complete.' : 'Nothing marked yet. Tap a Pokémon under All to start.'}</p>`; return; }
+  const idx = new Map(d.e.map((x, i) => [x[1], i]));
+  let html = '', curBox = -1;
+  for (const [num, k, note, wait, ref, who, kind] of list){
+    const pos = idx.get(k), box = boxOf(d, pos);
+    if (box !== curBox){
+      if (curBox >= 0) html += '</div></section>';
+      curBox = box;
+      const [a, b, label] = boxRange(d, box), keys = d.e.slice(a, b), have = keys.filter(x => set.has(x[1])).length;
+      html += `<section class="box${label.startsWith('Box') ? '' : ' formbox'}${have === keys.length ? ' full' : ''}" id="bx-${box}"><div class="boxhead"><h3>${label}</h3><span>${have}/${keys.length}</span></div><div class="grid">`;
+    }
+    const m = MONS[ref || k], held = d.cross && p.s.has(k), cls = (set.has(k) ? ' ' + mk : '') + (held ? ' hold' : '') + (wait ? ' wait' : '') + (kind ? ' ' + kind : '');
+    html += `<button type="button" class="cell${cls}" data-k="${esc(k)}" aria-pressed="${set.has(k)}" aria-label="${esc(m.n + (m.f ? ' ' + m.f : '') + (note ? ', ' + note : ''))}"${note ? ` title="${esc(note)}"` : ''}>
+      <span class="ctop">${d.cross ? `<span class="tag">${held ? 'Held' : wait && !set.has(k) ? 'Wait' : ''}</span>` : kind === 'event' ? '<span class="tag">Event</span>' : kind === 'gift' ? '<span class="tag">Gift</span>' : plusTag(d, k) || '<span></span>'}${vxTag(d, k)}</span>
+      <span class="spr" style="${spriteStyle(sh ? m.j : m.i, sh)}"></span>
+      <span class="num">#${pad(num)}</span><span class="nm">${esc(m.n)}</span>${who ? `<span class="fm">${esc(who)}</span>` : m.f ? `<span class="fm">${esc(m.f)}</span>` : ''}${note ? `<span class="via">${esc(kind === 'event' || kind === 'special' ? note.replace(/^Own OT: /, '') : note.split(' · ')[0])}</span>` : ''}${methodRow(d, k)}</button>`;
+  }
+  html += '</div></section>';
+  host.innerHTML = html;
+}
+
+function renderConfirm(){
+  const el = $('confirm'), c = ui.confirm;
+  if (!c){ el.innerHTML = ''; return; }
+  const d = byId[ui.dex] || DEX[0];
+  el.innerHTML = `<div class="confirm"><p>Change every mark in the ${esc(dexTitle(d))} (${d.e.length} entries)?</p>
+    <button type="button" class="go" data-act="fill">Mark all caught</button>
+    <button type="button" data-act="clear">Clear all</button>
+    <button type="button" data-act="cancel">Cancel</button></div>`;
+}
+
+function render(){ const g = GEN[ui.gen]; $('app').className = 'app v-' + ui.view; $('app').style.setProperty('--g', g ? g.color : 'var(--accent)');
+  renderSide(); renderMain(); renderConfirm(); renderBar(); }
+
+// ---------- events ----------
+$('gennav').addEventListener('click', e => { const b = e.target.closest('[data-gen]'); if (b) openGen(b.dataset.gen); });
+$('resume').addEventListener('click', e => { const b = e.target.closest('[data-dex]'); if (b) goDex(b.dataset.dex); });
+$('dexnav').addEventListener('click', e => { const b = e.target.closest('[data-dex]'); if (b) return goDex(b.dataset.dex);
+  const t = e.target.closest('[data-tool]'); if (t) $(t.dataset.tool).click(); });
+document.querySelector('.filt').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.f = b.dataset.f; saveUi(); render(); });
+$('q').addEventListener('input', e => { ui.q = e.target.value; renderMain(); });
+$('bulk').addEventListener('click', () => { ui.confirm = !ui.confirm; renderConfirm(); });
+$('confirm').addEventListener('click', e => { const a = e.target.closest('[data-act]'); if (!a) return;
+  const d = byId[ui.dex] || DEX[0], set = S(d);
+  if (a.dataset.act === 'fill'){ d.e.forEach(x => set.add(x[1])); if (d.cross) P(d).s.clear(); }
+  if (a.dataset.act === 'clear'){ set.clear(); P(d).s.clear(); }
+  if (a.dataset.act !== 'cancel') markDirty(d.id);
+  ui.confirm = null; render(); });
+$('boxes').addEventListener('click', e => { const c = e.target.closest('.cell'); if (!c) return;
+  if (pressed){ pressed = false; return; }
+  const d = byId[ui.dex] || DEX[0], set = S(d), k = c.dataset.k;
+  if (d.cross){ const p = P(d);
+    if (p.r.has(k)) p.r.delete(k); else if (p.s.has(k)){ p.s.delete(k); p.r.add(k); } else p.s.add(k);
+    markDirty(d.id); const y = window.scrollY; renderMain(); renderSide(); window.scrollTo(0, y); return; }
+  set.has(k) ? set.delete(k) : set.add(k);
+  markDirty(d.id);
+  if (ui.f !== 'all' || ui.q) { renderMain(); renderSide(); return; }
+  c.classList.toggle(K(d), set.has(k)); c.setAttribute('aria-pressed', set.has(k));
+  const box = c.closest('.box'), keys = [...box.querySelectorAll('.cell')].map(x => x.dataset.k);
+  const got = keys.filter(x => set.has(x)).length; box.querySelector('.boxhead span').textContent = `${got}/${keys.length}`; box.classList.toggle('full', got === keys.length);
+  c.classList.remove('pop'); if (set.has(k)){ void c.offsetWidth; c.classList.add('pop'); }
+  renderSide(); renderMetersOnly(d); renderBar(); });
+function renderMetersOnly(d){ const n = d.e.length;
+  [[S(d), $('meters').querySelector('.meter')]].forEach(([s, m]) => { m.querySelector('.l span:last-child').textContent = Math.round(pct(s.size, n)) + '%';
+    m.querySelector('.v').innerHTML = `${s.size}<small> / ${n}</small>`; m.querySelector('.bar b').style.width = pct(s.size, n) + '%'; }); }
+
+const VX = { red:['R','#E3350D','#fff'], blue:['B','#2E62D9','#fff'], gold:['G','#C9A227','#1d1600'], silver:['S','#A9B1BB','#111'],
+  ruby:['Ru','#B3122E','#fff'], sapphire:['Sa','#1F4FB0','#fff'], emerald:['Em','#1E9E6B','#fff'], firered:['FR','#F26B21','#fff'], leafgreen:['LG','#3F9F46','#fff'],
+  diamond:['D','#5C86D6','#fff'], pearl:['P','#D58FB0','#1d0a12'], heartgold:['HG','#D4AF37','#1d1600'], soulsilver:['SS','#B8C1CC','#111'],
+  black:['B','#222','#fff'], white:['W','#F2F2F2','#111'], 'black-2':['B2','#2C3E50','#fff'], 'white-2':['W2','#F3E6DF','#111'],
+  x:['X','#2563EB','#fff'], y:['Y','#DC2626','#fff'], 'omega-ruby':['OR','#C21E2B','#fff'], 'alpha-sapphire':['AS','#1D4ED8','#fff'],
+  sun:['Su','#F59E0B','#1d1000'], moon:['Mo','#7C3AED','#fff'], 'ultra-sun':['US','#EA580C','#fff'], 'ultra-moon':['UM','#6D28D9','#fff'],
+  'lets-go-pikachu':['LGP','#F7D02C','#1d1600'], 'lets-go-eevee':['LGE','#A0522D','#fff'],
+  sword:['Sw','#00A1E9','#fff'], shield:['Sh','#E4007F','#fff'], 'the-isle-of-armor-sword':['Sw','#00A1E9','#fff'], 'the-isle-of-armor-shield':['Sh','#E4007F','#fff'],
+  'the-crown-tundra-sword':['Sw','#00A1E9','#fff'], 'the-crown-tundra-shield':['Sh','#E4007F','#fff'],
+  'brilliant-diamond':['BD','#3B8FD9','#fff'], 'shining-pearl':['SP','#E58EB8','#1d0a12'] };
+const VXN = { red:'Red', blue:'Blue', gold:'Gold', silver:'Silver', ruby:'Ruby', sapphire:'Sapphire', emerald:'Emerald', firered:'FireRed', leafgreen:'LeafGreen',
+  diamond:'Diamond', pearl:'Pearl', heartgold:'HeartGold', soulsilver:'SoulSilver', black:'Black', white:'White', 'black-2':'Black 2', 'white-2':'White 2',
+  x:'X', y:'Y', 'omega-ruby':'Omega Ruby', 'alpha-sapphire':'Alpha Sapphire', sun:'Sun', moon:'Moon', 'ultra-sun':'Ultra Sun', 'ultra-moon':'Ultra Moon',
+  'lets-go-pikachu':"Let's Go Pikachu", 'lets-go-eevee':"Let's Go Eevee", sword:'Sword', shield:'Shield', 'the-isle-of-armor-sword':'Sword (Isle of Armor)',
+  'the-isle-of-armor-shield':'Shield (Isle of Armor)', 'the-crown-tundra-sword':'Sword (Crown Tundra)', 'the-crown-tundra-shield':'Shield (Crown Tundra)',
+  'brilliant-diamond':'Brilliant Diamond', 'shining-pearl':'Shining Pearl' };
+function vxTag(d, k){ const t = (d.vx || {})[k]; if (!t) return '';
+  return `<span class="vx">${t.map(v => { const [ab, bg, fg] = VX[v] || [v, '#888', '#fff']; return `<i style="background:${bg};color:${fg}" title="${esc(VXN[v] || v)} exclusive">${ab}</i>`; }).join('')}</span>`; }
+// how-to-get icons (lower-left of each box): letters come from the data build
+const METH = { z:['Poké Radar only','#E0466B'], g:['Grass / cave','#2E9B57'], '2':['Dark grass (double battles)','#1F5F3A'], s:['Shaking grass','#5DBB3F'],
+  q:['Rippling water (surfing)','#1E9FD6'], j:['Rippling water (fishing)','#A0662C'], k:['Dust cloud','#A68A64'],
+  y:['Flying shadow (bridge)','#5B6B8C'], t:['Hidden Grotto','#4E8F5E'], w:['Surfing','#2E7BD6'], f:['Fishing','#8A5A2B'], r:['Rock Smash','#8C7B6B'], h:['Headbutt / shaking trees','#3E7D3A'],
+  u:['Grand Underground','#7A6A58'], x:['Distortion / Hyperspace','#8B5CF6'], c:['SOS call','#0EA5A4'], d:['Max Raid','#D6336C'],
+  v:['Roaming','#B7791F'], a:['Shadow Pokémon (Colosseum / XD)','#5B2A86'], o:['One-time encounter','#E07A1F'], p:['Gift','#D94F70'], e:['Evolve only','#6B7A8F'], b:['Breed only','#C29A4A'], n:['Not obtainable here','#9AA4B2'] };
+function methodRow(d, k){ const s = (d.mt || {})[k]; if (s === undefined) return '';
+  const icons = [...s].slice(0, 4).map(c => `<svg class="mi" style="color:${METH[c][1]}" aria-label="${METH[c][0]}"><title>${METH[c][0]}</title><use href="#m-${c}"/></svg>`).join('');
+  return `<span class="cbot">${icons}${s.length > 4 ? `<span class="more-m">+${s.length - 4}</span>` : ''}</span>`; }
+function methodLegend(d){ if (!d.mt) return ''; const used = new Set(Object.values(d.mt).join(''));
+  const extra = (d.rp || []).length ? '<span><svg class="mi rep"><use href="#m-repel"/></svg>Repel trick</span>' : '';
+  const extra2 = (d.mp || []).length || (d.cc || []).length ? '<span><svg class="mi mag"><use href="#m-mag"/></svg>Encounter+ (lead ability)</span>' : '';
+  return extra + extra2 + [...'gz2swqfjrhkytuxcdvaopebn'].filter(c => used.has(c)).map(c => `<span><svg class="mi" style="color:${METH[c][1]}"><use href="#m-${c}"/></svg>${METH[c][0]}</span>`).join(''); }
+function rpSet(d){ return d._rp || (d._rp = new Set(d.rp || [])); }
+function mpSet(d){ return d._mp || (d._mp = new Set([...(d.mp || []), ...(d.cc || [])])); }
+function plusTag(d, k){ const r = rpSet(d).has(k), e = mpSet(d).has(k); if (!r && !e) return '';
+  return `<span class="tag rp">${r ? '<svg class="mi rep" aria-label="Repel trick"><title>Repel trick</title><use href="#m-repel"/></svg>' : ''}${e ? '<svg class="mi mag" aria-label="Encounter+ (lead ability)"><title>Encounter+ (lead ability)</title><use href="#m-mag"/></svg>' : ''}</span>`; }
+
+// ---------- detail page (long-press or right-click a cell) ----------
+const VERS = {
+  'rby':['red','blue','yellow'], 'gsc':['gold','silver','crystal'], 'gsc-nat':['gold','silver','crystal'], 'e-hoenn':['ruby','sapphire','emerald'],
+  'frlg-kanto':['firered','leafgreen'], 'sm-alola':['sun','moon'],
+  'gba-nat':['ruby','sapphire','emerald','firered','leafgreen','colosseum','xd'], 'pt-sinnoh':['platinum','diamond','pearl'],
+  'hgss-johto':['heartgold','soulsilver'], 'ds-nat':['diamond','pearl','platinum','heartgold','soulsilver'],
+  'bw-unova':['black','white'], 'b2w2-unova':['black-2','white-2'], 'g5-nat':['black','white','black-2','white-2'],
+  'kalos-central':['x','y'], 'kalos-coastal':['x','y'], 'kalos-mountain':['x','y'], 'oras-hoenn':['omega-ruby','alpha-sapphire'],
+  'g6-nat':['x','y','omega-ruby','alpha-sapphire'], 'usum-alola':['ultra-sun','ultra-moon'],
+  'g7-nat':['sun','moon','ultra-sun','ultra-moon','lets-go-pikachu','lets-go-eevee'],
+  'swsh-galar':['sword','shield'], 'swsh-ioa':['the-isle-of-armor-sword','the-isle-of-armor-shield'],
+  'swsh-ct':['the-crown-tundra-sword','the-crown-tundra-shield'],
+  'bdsp-sinnoh':['brilliant-diamond','shining-pearl'], 'bdsp-nat':['brilliant-diamond','shining-pearl'], 'pla-hisui':['legends-arceus'],
+  'sv-paldea':['scarlet-violet'], 'sv-kitakami':['scarlet-violet'], 'sv-blueberry':['scarlet-violet'],
+  'za-lumiose':['legends-za'], 'za-hyperspace':['legends-za']
+};
+const ALLV = ['red','blue','yellow','gold','silver','crystal','ruby','sapphire','emerald','firered','leafgreen','colosseum','xd',
+  'diamond','pearl','platinum','heartgold','soulsilver','black','white','black-2','white-2','x','y','omega-ruby','alpha-sapphire',
+  'sun','moon','ultra-sun','ultra-moon','lets-go-pikachu','lets-go-eevee','sword','shield','the-isle-of-armor-sword',
+  'the-isle-of-armor-shield','the-crown-tundra-sword','the-crown-tundra-shield','brilliant-diamond','shining-pearl',
+  'legends-arceus','scarlet-violet','legends-za'];
+const encCache = {}; let vNames = null;
+const getJSON = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+function loadVer(v){ return encCache[v] || (encCache[v] = getJSON('enc/' + v + '.json')); }
+const FAINT = new Set(['Self-Destruct','Explosion','Memento','Healing Wish','Lunar Dance','Final Gambit','Misty Explosion']);
+const ENDS = new Set(['Teleport','Roar','Whirlwind','Dragon Tail','Circle Throw','Roams (flees)','Safari (may flee)']);
+function warnText(w){ return FAINT.has(w) ? `${w} — can faint itself` : ENDS.has(w) ? (w.includes('(') ? w : `${w} — can end the battle`) : `${w} — can take your Pokémon down with it`; }
+function catchLine(c){ const p = a => Math.min(100, a / 255 * 100).toFixed(1);
+  return `${c}/255 · roughly ${p(c / 3)}% with a Poké Ball at full HP, ${p(c * 2 / 3)}% with an Ultra Ball, ${p(c)}% with a Poké Ball at 1 HP (Gen 3+ math, no status)`; }
+function genderLine(g){ return g < 0 ? 'Genderless' : g === 0 ? '♂ only' : g === 8 ? '♀ only' : `♂ ${(100 - g * 12.5).toFixed(1)}% · ♀ ${(g * 12.5).toFixed(1)}%`; }
+let detailFor = null;
+async function openDetail(d, entry){
+  const [num, k, note, wait, ref, who, kind] = entry, m = MONS[ref || k], el = $('detail'), body = $('d-body');
+  detailFor = k; ovShow(); document.body.style.overflow = 'hidden'; el.querySelector('.dsheet').scrollTop = 0;
+  const vers = d.shiny || d.cross ? ALLV : (VERS[d.id] || []);
+  const head = `<div class="dhead"><span class="dspr" style="${spriteStyle(m.i, false)}"></span><span class="dspr" style="${spriteStyle(m.j, true)}" title="Shiny"></span>
+    <div><div class="eyebrow">#${pad(num)} · ${esc(d.name)}${d.cross ? ' origin' : ''}</div><h2 id="d-name">${esc(m.n)}</h2>${m.f || who ? `<p class="dform">${esc([m.f, who].filter(Boolean).join(' · '))}</p>` : ''}</div></div>`;
+  const ex = (d.vx || {})[k];
+  const exLine = ex ? `<div class="dnote vxnote">Version exclusive: ${ex.map(v => { const [ab, bg, fg] = VX[v] || [v, '#888', '#fff']; return `<i style="background:${bg};color:${fg}">${ab}</i> ${esc(VXN[v] || v)}`; }).join(', ')}${ex.length > 1 ? '' : ' only'} (in ${esc(d.name)}’s games)</div>` : '';
+  const fbLink = ['Munchlax', 'Combee', 'Heracross', 'Burmy', 'Cherubi', 'Aipom'].includes(m.n) && /^(pt-sinnoh|ds-nat|shiny-nat)$/.test(d.id) ? `<div class="dnote"><button type="button" class="more" onclick="document.getElementById('honey-open').click()">Honey trees (Sinnoh)</button></div>` : m.n !== 'Feebas' ? '' : [/^(e-hoenn|gba-nat|shiny-nat)$/.test(d.id) && `<button type="button" class="more" onclick="document.getElementById('feebas-open').click()">Feebas finder (Route 119)</button>`,
+    /^(pt-sinnoh|ds-nat|shiny-nat)$/.test(d.id) && `<button type="button" class="more" onclick="document.getElementById('feebas4-open').click()">Feebas tiles (Mt. Coronet)</button>`].filter(Boolean).map(b => `<div class="dnote">${b}</div>`).join('');
+  const callout = fbLink + exLine + (note ? `<div class="dnote ${kind || (wait ? 'wait' : '')}">${esc(note)}</div>` : '');
+  const facts = `<dl class="facts"><div><dt>Catch rate</dt><dd>${catchLine(m.c)}</dd></div><div><dt>Gender</dt><dd>${genderLine(m.g)}</dd></div>${m.ev ? `<div><dt>Evolution</dt><dd>${esc(m.ev)}</dd></div>` : ''}</dl>`;
+  body.innerHTML = head + callout + facts + `<div id="d-enc"><p class="hint">${vers.length ? 'Loading where to find it…' : 'Encounter locations aren’t available for this game yet.'}</p></div>`;
+  $('d-close').focus();
+  if (!vers.length) return;
+  if (!vNames) vNames = await getJSON('enc/versions.json') || {};
+  const [files, repel, mods] = await Promise.all([Promise.all(vers.map(loadVer)), loadVer('repel'), loadVer('mods')]);
+  if (detailFor !== k) return;
+  const allW = new Map(); let html = '';
+  vers.forEach((v, i) => { const rows = (files[i] || {})[m.p]; if (!rows || !rows.length) return;
+    html += `<section class="dver"><h3>${esc(vNames[v] || v)}</h3><ul>`;
+    for (const [place, meth, lo, hi, rate, warn] of rows){
+      warn.forEach(w => { if (!allW.has(w)) allW.set(w, `${vNames[v] || v}: ${place}`); });
+      const chance = rate == null ? '' : typeof rate === 'number' ? `<b>${rate}%</b>` :
+        rate.map(([c, r]) => `<span class="cond">${esc(c)}${r != null ? ` <b>${r}%</b>` : ''}</span>`).join('');
+      html += `<li><div class="where"><strong>${esc(place)}</strong><span>${esc(meth)} · Lv ${lo}${hi !== lo ? '–' + hi : ''}</span></div><div class="chance">${chance}</div>${warn.length ? `<div class="wchips">${warn.map(w => `<span class="wchip">⚠ ${esc(w)}</span>`).join('')}</div>` : ''}</li>`;
+    }
+    html += '</ul></section>'; });
+  const warnBox = allW.size ? `<div class="dwarn"><h3>⚠ Watch out</h3><ul>${[...allW].map(([w, at]) => `<li><b>${esc(warnText(w))}</b><span>${esc(at)}</span></li>`).join('')}</ul></div>` : '';
+  let rp = '';
+  vers.forEach(v => { const rows = ((repel || {})[v] || {})[m.p]; if (!rows) return;
+    rp += `<li><b>${esc(vNames[v] || v)}</b>${rows.map(([place, meth, cond, L, sh, base]) =>
+      `<span>${esc(place)} (${esc(meth)}${cond ? ', ' + esc(cond) : ''}): lead at <b>Lv ${L}</b> + Repel → <b>${sh}%</b> ${esc(m.n)}, normally ${base}%</span>`).join('')}</li>`; });
+  const rpBox = rp ? `<div class="drepel"><h3><svg class="mi rep"><use href="#m-repel"/></svg> Repel trick</h3><p>Put a Pokémon of the listed level first in your party and use a Repel: anything lower-level is blocked. From Emerald on, a Pressure, Hustle or Vital Spirit lead also makes high-level encounters more likely.</p><ul>${rp}</ul></div>` : '';
+  let mp = '';
+  vers.forEach(v => { const rows = ((mods || {})[v] || {})[m.p]; if (!rows) return;
+    mp += `<li><b>${esc(vNames[v] || v)}</b>${rows.map(([ab, place, meth, cond, sh, base]) =>
+      `<span><b>${esc(ab)}</b> lead · ${esc(place)} (${esc(meth)}${cond ? ', ' + esc(cond) : ''}) → <b>${sh}%</b>, normally ${base}%</span>`).join('')}</li>`; });
+  const fem = (d.cc || []).includes(k) && m.g > 0 && m.g < 8;
+  const mpBox = mp || fem ? `<div class="drepel"><h3><svg class="mi mag"><use href="#m-mag"/></svg> Encounter+ (lead ability)</h3><p>Lead with a Pokémon that has this ability (it can be fainted). It pulls about half of encounters toward matching types.</p>${fem ? `<p><b>Cute Charm</b>: a <b>male</b> lead with Cute Charm makes about 2/3 of wild encounters female (normally ${(m.g * 12.5).toFixed(1)}% here).</p>` : ''}${mp ? `<ul>${mp}</ul>` : ''}</div>` : '';
+  $('d-enc').innerHTML = warnBox + rpBox + mpBox + (html || `<p class="hint">No wild encounters for ${esc(m.n)} in ${esc(d.name)}’s games${m.ev ? ' — evolve it, breed it, or trade for it.' : ' — it comes from a gift, event, trade or breeding.'}</p>`) +
+    `<p class="src">Locations, levels and rates from PokeAPI; Brilliant Diamond/Shining Pearl, Legends: Arceus, Scarlet/Violet, Z-A and some Omega Ruby/Alpha Sapphire spots from PKHeX’s encounter tables, which list where and at what level but not percentages. Warnings list moves it can know at those levels.</p>`;
+}
+function hideSheet(){ $('detail').querySelector('.dsheet').classList.remove('wide'); $('detail').hidden = true; detailFor = null; document.body.style.overflow = ''; }
+function closeDetail(){ const was = !$('detail').hidden; hideSheet(); if (was && stack[stack.length - 1].ov){ stack.pop(); hBack(); } }
+function ovShow(){ $('detail').hidden = false; const t = stack[stack.length - 1]; if (!t.ov){ stack.push(Object.assign({}, t, { ov: true })); hPush(); } }
+$('d-close').addEventListener('click', closeDetail);
+$('detail').addEventListener('click', e => { if (e.target.id === 'detail') closeDetail(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('detail').hidden) closeDetail(); });
+function entryFor(cell){ const d = byId[ui.dex] || DEX[0]; return [d, d.e.find(x => x[1] === cell.dataset.k)]; }
+let pressT = null, pressed = false, sx = 0, sy = 0;
+$('boxes').addEventListener('pointerdown', e => { const c = e.target.closest('.cell'); if (!c || e.button > 0) return;
+  pressed = false; sx = e.clientX; sy = e.clientY; clearTimeout(pressT);
+  pressT = setTimeout(() => { pressed = true; const [d, en] = entryFor(c); if (en) openDetail(d, en); }, 480); });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(t => $('boxes').addEventListener(t, () => clearTimeout(pressT)));
+$('boxes').addEventListener('pointermove', e => { if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 10) clearTimeout(pressT); });
+$('boxes').addEventListener('contextmenu', e => { const c = e.target.closest('.cell'); if (!c) return; e.preventDefault();
+  clearTimeout(pressT); if (pressed) return; const [d, en] = entryFor(c); if (en) openDetail(d, en); });
+
+// ---------- backup code (moves progress between the web version and the phone app) ----------
+function exportCode(){ const o = {};
+  for (const id in prog){ const d = byId[id], p = prog[id], keys = d.e.map(x => x[1]);
+    // mostly-complete dexes are stored as "everything except" to keep the code short
+    o[id] = p.r.size > keys.length / 2 ? { rx: keys.filter(k => !p.r.has(k)), s: [...p.s] } : toRaw(p); }
+  return 'ODX1:' + btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, t: Date.now(), p: o })))); }
+function importCode(code){
+  const raw = JSON.parse(decodeURIComponent(escape(atob(code.trim().replace(/^ODX1:/, '')))));
+  let n = 0; for (const id in raw.p || {}) if (byId[id]){ const d = byId[id], r = raw.p[id];
+    if (r.rx){ const miss = new Set(r.rx); r.r = d.e.map(x => x[1]).filter(k => !miss.has(k)); }
+    prog[id] = fromRaw(d, r); markDirty(id); n++; }
+  saveLocal(); render(); return n; }
+function openBackup(){
+  const el = $('detail'), body = $('d-body'); detailFor = '__backup'; ovShow(); document.body.style.overflow = 'hidden'; el.querySelector('.dsheet').scrollTop = 0;
+  body.innerHTML = `<div class="dhead"><div><div class="eyebrow">Your progress</div><h2 id="d-name">Backup / restore</h2></div></div>
+    <p class="hint">Copy this code somewhere safe, or paste it into the other version (web or phone app) to move your progress over. Restoring replaces the dexes it contains.</p>
+    <textarea class="code" id="bk-out" readonly rows="5"></textarea>
+    <div class="row"><button type="button" class="more" id="bk-copy">Copy code</button><span class="hint" id="bk-msg"></span></div>
+    <h3 class="sub">Restore from a code</h3>
+    <textarea class="code" id="bk-in" rows="5" placeholder="Paste a backup code (starts with ODX1:)"></textarea>
+    <div class="row"><button type="button" class="more go" id="bk-restore">Restore</button><span class="hint" id="bk-msg2"></span></div>`;
+  $('bk-out').value = exportCode();
+  $('bk-copy').onclick = async () => { try { await navigator.clipboard.writeText($('bk-out').value); $('bk-msg').textContent = 'Copied.'; }
+    catch(e){ $('bk-out').select(); $('bk-msg').textContent = 'Select-all and copy it manually.'; } };
+  $('bk-restore').onclick = () => { try { const n = importCode($('bk-in').value); $('bk-msg2').textContent = `Restored ${n} dexes.`; $('bk-out').value = exportCode(); }
+    catch(e){ $('bk-msg2').textContent = 'That code didn’t work. Check you copied all of it.'; } };
+}
+$('backup').addEventListener('click', openBackup);
+
+// ---------- Android app: hardware back button closes the sheet, then returns to the dex list ----------
+(function(){ const C = window.Capacitor; if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  const App = (C.Plugins && C.Plugins.App) || (C.registerPlugin && C.registerPlugin('App')); if (!App) return;
+  App.addListener('backButton', () => { if (!uiBack()) App.exitApp(); });
+})();
+
+// ---------- navigation: home -> generation -> dex. Every step forward adds a browser-history entry, so the
+// phone's Back button (and the Back button in the bottom bar) steps back through the app instead of leaving it.
+const stack = [{ view: 'home' }];
+const H = { ok: true, q: Promise.resolve(), wait: null };
+const top = () => stack[stack.length - 1];
+function hDo(fn){ H.q = H.q.then(fn).catch(() => {}); }
+function hState(){ return Object.assign({ i: stack.length - 1 }, top()); }
+function hPush(){ const s = hState(); hDo(() => { try { history.pushState(s, ''); } catch(e){ H.ok = false; } }); }
+function hReplace(){ const s = hState(); hDo(() => { try { history.replaceState(s, ''); } catch(e){ H.ok = false; } }); }
+function hBack(){ hDo(() => new Promise(res => { if (!H.ok) return res();
+  const done = () => { if (H.wait === done) H.wait = null; res(); }; H.wait = done;
+  try { history.back(); } catch(e){ return done(); } setTimeout(done, 600); })); }
+window.addEventListener('popstate', e => {
+  if (H.wait) return H.wait();                       // a step back the app itself asked for
+  const s = e.state || {}, i = typeof s.i === 'number' ? s.i : 0;
+  if (i < stack.length) stack.length = i + 1;
+  else { while (stack.length < i) stack.push(Object.assign({}, top(), { ov: false })); stack.push({ view: s.view || 'home', gen: s.gen, dex: s.dex }); }
+  apply(); });
+function apply(){ const s = top();
+  if (!s.ov && !$('detail').hidden) hideSheet();
+  if (ui.view === s.view && ui.gen === (s.gen || null) && ui.dex === (s.dex || null)) return;
+  ui.view = s.view; ui.gen = s.gen || null; ui.dex = s.dex || null; ui.confirm = null; ui.q = ''; $('q').value = ''; $('key').open = false;
+  if (ui.dex) ui.last = ui.dex; saveUi(); render(); window.scrollTo(0, 0); }
+function go(s, replace){ if (replace){ stack[stack.length - 1] = s; hReplace(); } else { stack.push(s); hPush(); } apply(); }
+function openGen(id){ if (!$('detail').hidden) closeDetail();
+  if (ui.view === 'dex'){ stack.pop(); hBack(); }
+  go({ view: 'gen', gen: id }, stack.length > 1); }
+function goDex(id){ if (!$('detail').hidden) closeDetail(); const g = genOf[id];
+  if (top().view === 'home'){ stack.push({ view: 'gen', gen: g }); hPush(); }
+  else if (top().view === 'gen' && top().gen !== g){ stack[stack.length - 1] = { view: 'gen', gen: g }; hReplace(); }
+  else if (top().view === 'dex' && top().gen !== g){ stack.pop(); hBack(); stack[stack.length - 1] = { view: 'gen', gen: g }; hReplace(); }
+  go({ view: 'dex', gen: g, dex: id }, top().view === 'dex'); }
+// one step back; false when there is nowhere left to go (the app then closes)
+function uiBack(){
+  if (!$('detail').hidden){ closeDetail(); return true; }
+  if (ui.confirm){ ui.confirm = null; renderConfirm(); return true; }
+  if (stack.length > 1){ stack.pop(); hBack(); apply(); return true; }
+  return false; }
+function renderBar(){ $('dexbar').hidden = ui.view === 'home'; if (ui.view === 'home') return;
+  const dexv = ui.view === 'dex'; $('nb-boxes').hidden = !dexv;
+  if (dexv){ const d = byId[ui.dex], set = S(d); $('nb-name').textContent = dexTitle(d); $('nb-sub').textContent = `${set.size}/${d.e.length} · switch`; }
+  else { const g = GEN[ui.gen]; $('nb-name').textContent = g.name; $('nb-sub').textContent = 'switch generation'; } }
+function openPicker(){
+  const el = $('detail'), body = $('d-body'); detailFor = '__pick'; ovShow(); document.body.style.overflow = 'hidden'; el.querySelector('.dsheet').scrollTop = 0;
+  const g = GEN[ui.gen];
+  let html = `<div class="dhead"><div><div class="eyebrow">Switch to</div><h2 id="d-name">${ui.view === 'dex' ? esc(g.name) : 'Generations'}</h2></div></div>`;
+  if (ui.view === 'dex') html += `<div class="plist">${g.dex.map(id => dexCard(byId[id], id === ui.dex)).join('')}</div><h3 class="pgroup">Other generations</h3>`;
+  html += `<div class="plist">${GENS.map(x => { const [a, b] = genCount(x);
+    return `<button type="button" class="pdex gmini${x.id === ui.gen && ui.view !== 'dex' ? ' cur' : ''}" data-gen="${x.id}" style="--g:${x.color}"><span class="n"><i>${x.num}</i>${esc(x.name)}</span><span class="c">${a.toLocaleString()}/${b.toLocaleString()}</span><span class="g">${esc(x.games)}</span></button>`; }).join('')}</div>
+    <div class="row"><button type="button" class="more" id="pk-home">Main menu</button></div>`;
+  body.innerHTML = html;
+  body.querySelectorAll('[data-dex]').forEach(b => b.onclick = () => goDex(b.dataset.dex));
+  body.querySelectorAll('[data-gen]').forEach(b => b.onclick = () => openGen(b.dataset.gen));
+  $('pk-home').onclick = () => { closeDetail(); while (stack.length > 1){ stack.pop(); hBack(); } apply(); };
+}
+function openBoxes(){
+  const d = byId[ui.dex] || DEX[0], set = S(d), el = $('detail'), body = $('d-body');
+  if (ui.f !== 'all' || ui.q){ ui.f = 'all'; ui.q = ''; $('q').value = ''; saveUi(); render(); }
+  detailFor = '__boxes'; ovShow(); document.body.style.overflow = 'hidden'; el.querySelector('.dsheet').scrollTop = 0;
+  body.innerHTML = `<div class="dhead"><div><div class="eyebrow">${esc(dexTitle(d))}</div><h2 id="d-name">Jump to a box</h2></div></div>
+    <div class="bxgrid">${sections(d).map(([a, b, label], i) => { const have = d.e.slice(a, b).filter(x => set.has(x[1])).length;
+      return `<button type="button" class="bxbtn${label.startsWith('Box') ? '' : ' alt'}${have === b - a ? ' done' : ''}" data-b="${i}"><b>${esc(label)}</b><span>${have}/${b - a}</span></button>`; }).join('')}</div>`;
+  body.querySelectorAll('.bxbtn').forEach(btn => btn.onclick = () => { closeDetail();
+    const t = $('bx-' + btn.dataset.b); if (t){ const y = t.getBoundingClientRect().top + window.scrollY - (document.querySelector('.tools').offsetHeight + 8); window.scrollTo({ top: y, behavior: 'smooth' }); } });
+}
+$('nb-back').onclick = uiBack;
+$('nb-pick').onclick = openPicker;
+$('nb-boxes').onclick = openBoxes;
+$('nb-top').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+// ---------- Feebas finder (Ruby / Sapphire / Emerald, Route 119) ----------
+// Game logic (pret decomps): the six Feebas spots come from a 16-bit number saved with Dewford's current trendy
+// phrase. Each spot = next(seed) >> 16 % 447 (0 -> 447), skipping spots 1-3, with next(x) = x*0x41C64E6D + 0x3039.
+const FB_KEY = LS_KEY + ':feebas';
+let FB = null, FBseeds = null;
+function fbSpots(seed){ let r = seed >>> 0, out = [];
+  while (out.length < 6){ r = (Math.imul(r, 0x41C64E6D) + 0x3039) >>> 0; let v = (r >>> 16) % 447; if (v === 0) v = 447; if (v >= 4) out.push(v); }
+  return out; }
+function fbAllSeeds(){ if (FBseeds) return FBseeds; FBseeds = new Uint16Array(65536 * 6);
+  for (let s = 0; s < 65536; s++){ const sp = fbSpots(s); for (let i = 0; i < 6; i++) FBseeds[s * 6 + i] = sp[i]; } return FBseeds; }
+function fbState(){ try { return Object.assign({ marks: {}, seed: '', cands: null, calc: {} }, JSON.parse(localStorage.getItem(FB_KEY) || '{}')); } catch(e){ return { marks: {}, seed: '', cands: null, calc: {} }; } }
+function fbSave(st){ try { localStorage.setItem(FB_KEY, JSON.stringify(st)); } catch(e) {} }
+// Fast uint32 port of the Feebas Tile Calculator's trend search (mucksw/Feebas-Tile-Calculator, GPL-3.0,
+// after Bl4ckSh4rk's PKHeX Feebas Locator). Returns candidate Feebas values (16-bit) for Route 119.
+function fbtc(words){
+  const C = words.c, L = words.l, H = words.h;
+  const nx = (s, n = 1) => { for (let i = 0; i < n; i++) s = (Math.imul(1103515245, s) + 24691) >>> 0; return s; };
+  const hi = s => s >>> 16;
+  const phrase = (w1, w2) => { const a = C.indexOf(w1); const lf = L.includes(w2) ? 1 : 0; return [a, lf, lf ? L.indexOf(w2) : H.indexOf(w2)]; };
+  const adv = (s, base) => (hi(nx(s, base)) % 98 > 50) ? ((hi(nx(s, base + 1)) % 98 > 80) ? base + 4 : base + 3) : base + 2;
+  function deadOrEmerald(tid, w1, w2, emerald){
+    const [a, lf, b] = phrase(w1, w2), n2 = lf ? 45 : 54; let s = emerald ? tid >>> 0 : 0x5a0;
+    if (emerald) s = nx(s, 700); else while (hi(s) !== tid) s = nx(s);
+    const out = [], want = emerald ? 5 : 3; let guard = 0;
+    while (out.length < want && guard++ < 5e6){ s = nx(s);
+      if (hi(s) % 69 === a && (hi(nx(s)) & 1) === lf && hi(nx(s, 2)) % n2 === b) out.push(hi(nx(s, adv(s, 4)))); }
+    return out; }
+  function creates(seed, ph, step){ let s = nx(seed, step);
+    for (let i = 0; i < 5; i++){ const w1 = hi(nx(s)) % 69, ck = hi(nx(s, 2)) & 1, w2 = hi(nx(s, 3)) % (ck ? 45 : 54);
+      const na = adv(s, 5); if (w1 === ph[0] && ck === ph[1] && w2 === ph[2]) return true; s = nx(s, na); }
+    return false; }
+  function randFrom(seed, ph, step){ let s = nx(seed, step);
+    for (let i = 0; i < 5; i++){ s = nx(s); const na = adv(s, 4);
+      if (hi(s) % 69 === ph[0] && (hi(nx(s)) & 1) === ph[1] && hi(nx(s, 2)) % (ph[1] ? 45 : 54) === ph[2]) return hi(nx(s, na));
+      s = nx(s, na); }
+    return -1; }
+  function liveBattery(tid, w1, w2, others){
+    const ph = phrase(w1, w2), oth = others.map(([x, y]) => phrase(x, y)), res = new Set();
+    for (const step of [2, 3]) for (let i = 0; i < 0x10000; i++){ const seed = ((tid << 16) + i) >>> 0;
+      if (!creates(seed, ph, step) || !oth.every(p => creates(seed, p, step))) continue;
+      const r = randFrom(seed, ph, step); if (r >= 0) res.add(r); }
+    return [...res]; }
+  return { deadOrEmerald, liveBattery, phrase };
+}
+const FB_WORDS = {"c":["HOT","EXISTS","EXCESS","APPROVED","HAS","GOOD","LESS","MOMENTUM","GOING","WEIRD","BUSY","TOGETHER","FULL","ABSENT","BEING","NEED","TASTY","SKILLED","NOISY","BIG","LATE","CLOSE","DOCILE","AMUSING","ENTERTAINING","PERFECTION","PRETTY","HEALTHY","EXCELLENT","UPSIDE DOWN","COLD","REFRESHING","UNAVOIDABLE","MUCH","OVERWHELMING","FABULOUS","ELSE","EXPENSIVE","CORRECT","IMPOSSIBLE","SMALL","DIFFERENT","TIRED","SKILL","TOP","NON STOP","PREPOSTEROUS","NONE","NOTHING","NATURAL","BECOMES","LUKEWARM","FAST","LOW","AWFUL","ALONE","BORED","SECRET","MYSTERY","LACKS","BEST","LOUSY","MISTAKE","KIND","WELL","WEAKENED","SIMPLE","SEEMS","BADLY"],"l":["CHORES","HOME","MONEY","ALLOWANCE","BATH","CONVERSATION","SCHOOL","COMMEMORATE","HABIT","GROUP","WORD","STORE","SERVICE","WORK","SYSTEM","TRAIN","CLASS","LESSONS","INFORMATION","LIVING","TEACHER","TOURNAMENT","LETTER","EVENT","DIGITAL","TEST","DEPT STORE","TELEVISION","PHONE","ITEM","NAME","NEWS","POPULAR","PARTY","STUDY","MACHINE","MAIL","MESSAGE","PROMISE","DREAM","KINDERGARTEN","LIFE","RADIO","RENTAL","WORLD"],"h":["IDOL","ANIME","SONG","MOVIE","SWEETS","CHAT","CHILD S PLAY","TOYS","MUSIC","CARDS","SHOPPING","CAMERA","VIEWING","SPECTATOR","GOURMET","GAME","RPG","COLLECTION","COMPLETE","MAGAZINE","WALK","BIKE","HOBBY","SPORTS","SOFTWARE","SONGS","DIET","TREASURE","TRAVEL","DANCE","CHANNEL","MAKING","FISHING","DATE","DESIGN","LOCOMOTIVE","PLUSH DOLL","PC","FLOWERS","HERO","NAP","HEROINE","FASHION","ADVENTURE","BOARD","BALL","BOOK","FESTIVAL","COMICS","HOLIDAY","PLANS","TRENDY","VACATION","LOOK"]};
+const FB_UNREACH = new Set([105, 119, 144, 296, 297, 298]); // counted by the game, but no way to fish there
+function fbSolve(st){
+  const all = fbAllSeeds(), yes = [], no = new Set();
+  for (const k in st.marks){ if (st.marks[k] === 2) yes.push(+k); else if (st.marks[k] === 1) no.add(+k); }
+  let seeds = [];
+  const fixed = /^[0-9a-f]{1,4}$/i.test(st.seed.trim()) ? [parseInt(st.seed.trim(), 16)] : (st.cands && st.cands.length ? st.cands : null);
+  for (const s of fixed || Array.from({ length: 65536 }, (_, i) => i)){
+    const sp = all.subarray(s * 6, s * 6 + 6); let ok = true;
+    for (const y of yes) if (!sp.includes(y)){ ok = false; break; }
+    if (ok) for (const v of sp) if (no.has(v)){ ok = false; break; }
+    if (ok) seeds.push(s); }
+  const freq = new Map();
+  for (const s of seeds){ const set = new Set(all.subarray(s * 6, s * 6 + 6)); for (const v of set) freq.set(v, (freq.get(v) || 0) + 1); }
+  return { seeds, freq };
+}
+async function openFeebas(){
+  const el = $('detail'), body = $('d-body'); detailFor = '__feebas'; ovShow(); document.body.style.overflow = 'hidden';
+  el.querySelector('.dsheet').scrollTop = 0; el.querySelector('.dsheet').classList.add('wide');
+  if (!FB) FB = await getJSON('route119.json');
+  if (!FB){ body.innerHTML = '<p class="hint">Couldn’t load the Route 119 map.</p>'; return; }
+  const st = fbState(), T = 16;
+  body.innerHTML = `<div class="dhead"><div><div class="eyebrow">Ruby · Sapphire · Emerald</div><h2 id="d-name">Feebas finder</h2></div></div>
+    <p class="hint">Feebas lives on 6 of Route 119’s 447 water tiles (a few of them can land where you can’t reach, shown grey). Which 6 is set by a hidden number tied to Dewford Town’s trendy phrase; it changes whenever a new phrase is set. Fish a tile (any rod) about 8–10 times; Feebas is half of the bites on a real spot. Tap a tile once for <b>no Feebas</b>, twice for <b>Feebas!</b>, a third time to clear. Each tile you mark narrows it down; finding Feebas on 2–3 tiles usually pins down all six, and the map then glows on every one.</p>
+    <details class="fbcalc" id="fb-calc" ${st.cands ? 'open' : ''}><summary><b>Shortcut: calculate from your Trainer ID + Dewford’s trendy phrase</b></summary>
+      <p class="hint">Works only if the trendy phrase in Dewford Town has <b>never been changed</b> on this save (if today’s phrase isn’t in the word lists, it was changed). It gives a few likely numbers; fish one gold tile to tell them apart.</p>
+      <div class="fbcgrid">
+        <label>Game <select id="fbc-game"><option value="rs">Ruby / Sapphire</option><option value="e">Emerald</option></select></label>
+        <label>Trainer ID <input id="fbc-tid" type="number" inputmode="numeric" min="0" max="65535" placeholder="0–65535"></label>
+        <label class="fbc-bat"><input type="checkbox" id="fbc-bat"> Battery was working when this save was started</label>
+        <label>Today’s trend, first word <input id="fbc-w1" list="fbc-l1" autocomplete="off"></label>
+        <label>Second word <input id="fbc-w2" list="fbc-l2" autocomplete="off"></label>
+      </div>
+      <div id="fbc-others"></div>
+      <div class="row"><button type="button" class="more" id="fbc-add">+ another trend (working battery)</button><button type="button" class="more go" id="fbc-go">Calculate</button><button type="button" class="more" id="fbc-off">Stop using these</button></div>
+      <div id="fbc-out" class="hint"></div>
+      <datalist id="fbc-l1">${FB_WORDS.c.map(w => `<option value="${w}">`).join('')}</datalist>
+      <datalist id="fbc-l2">${FB_WORDS.l.concat(FB_WORDS.h).map(w => `<option value="${w}">`).join('')}</datalist>
+      <p class="src">Method from mucksw’s Feebas Tile Calculator (GPL-3.0), after Bl4ckSh4rk’s PKHeX Feebas Locator.</p>
+    </details>
+    <div class="fbstat" id="fb-stat"></div>
+    <div class="row"><label class="hint" for="fb-seed">Know the number (hex, e.g. from a save editor)?</label>
+      <input id="fb-seed" class="search fbseed" maxlength="4" placeholder="optional" value="${esc(st.seed)}"></div>
+    <div class="row"><button type="button" class="more" id="fb-jump">Jump to likeliest tiles</button><button type="button" class="more" id="fb-reset">New trendy phrase (clear)</button></div>
+    <div class="fbwrap"><div class="fbmap" id="fb-map" style="width:${FB.w * T}px;height:${FB.h * T}px"></div></div>
+    <p class="src">Map and Feebas logic from the Ruby/Sapphire/Emerald decompilations (pret). Spots are counted left to right, top to bottom; the three unreachable spots at the very top can never hold Feebas.</p>`;
+  const map = $('fb-map');
+  let html = `<img src="route119.png" alt="Route 119" width="${FB.w * T}" height="${FB.h * T}">`;
+  for (const id in FB.spots){ if (+id < 4) continue; const [x, y] = FB.spots[id];
+    if (FB_UNREACH.has(+id)){ html += `<span class="fbt unreach" style="left:${x * T}px;top:${y * T}px" title="Tile ${id}: can hold Feebas, but you can’t reach it to fish"></span>`; continue; }
+    html += `<button type="button" class="fbt" data-id="${id}" style="left:${x * T}px;top:${y * T}px" aria-label="Water tile ${id}"></button>`; }
+  map.innerHTML = html;
+  const paint = () => { const st = fbState(), { seeds, freq } = fbSolve(st), n = seeds.length;
+    for (const b of map.querySelectorAll('button.fbt')){ const id = +b.dataset.id, m = st.marks[id] || 0, f = n ? (freq.get(id) || 0) / n : 0;
+      b.className = 'fbt' + (m === 1 ? ' no' : m === 2 ? ' yes' : f >= 0.999 ? ' sure' : f > 0 ? ' maybe' : '');
+      b.style.setProperty('--p', m ? 0 : Math.min(1, 0.25 + f * 1.5).toFixed(3) * (f > 0));
+      b.title = `Tile ${id}` + (m === 1 ? ' · no Feebas' : m === 2 ? ' · Feebas!' : n ? ` · ${Math.round(f * 100)}% of matching numbers put Feebas here` : ''); }
+    const sure = [...freq].filter(([id, c]) => c === n && n && st.marks[id] !== 2).length;
+    $('fb-stat').innerHTML = !n ? `<b>No hidden number fits these marks.</b> A “no” tile may have just been unlucky; fish it a few more times or clear it.`
+      : n === 1 ? `<b>Found it</b> — hidden number <code>${seeds[0].toString(16).toUpperCase().padStart(4, '0')}</code>. Every reachable Feebas tile is glowing gold.`
+      : `<b>${n.toLocaleString()}</b> possible hidden numbers left` + (sure ? ` · ${sure} more tile${sure > 1 ? 's' : ''} certain` : '') + `. Brighter gold = likelier; “Jump to likeliest” takes you to the best tile to fish next.`;
+  };
+  map.onclick = e => { const b = e.target.closest('.fbt'); if (!b) return; const st = fbState(), id = b.dataset.id;
+    st.marks[id] = ((st.marks[id] || 0) + 1) % 3; if (!st.marks[id]) delete st.marks[id]; fbSave(st); paint(); };
+  $('fb-seed').oninput = e => { const st = fbState(); st.seed = e.target.value.replace(/[^0-9a-f]/gi, ''); fbSave(st); paint(); };
+  $('fb-reset').onclick = () => { const st = fbState(); fbSave({ marks: {}, seed: '', cands: null, calc: st.calc }); $('fb-seed').value = ''; $('fbc-out').textContent = ''; paint(); };
+  const engine = fbtc(FB_WORDS), up = w => (w || '').trim().toUpperCase();
+  const c0 = st.calc || {};
+  $('fbc-game').value = c0.game || 'rs'; $('fbc-tid').value = c0.tid ?? ''; $('fbc-bat').checked = !!c0.bat; $('fbc-w1').value = c0.w1 || ''; $('fbc-w2').value = c0.w2 || '';
+  const addOther = (w1 = '', w2 = '') => { if ($('fbc-others').children.length >= 4) return;
+    const r = document.createElement('div'); r.className = 'fbcgrid fbc-o';
+    r.innerHTML = `<label>Other trend, first word <input class="o1" list="fbc-l1" autocomplete="off" value="${esc(w1)}"></label><label>Second word <input class="o2" list="fbc-l2" autocomplete="off" value="${esc(w2)}"></label>`;
+    $('fbc-others').appendChild(r); };
+  (c0.others || []).forEach(([a, b]) => addOther(a, b));
+  const syncBat = () => { const rs = $('fbc-game').value === 'rs'; $('fbc-bat').disabled = !rs; $('fbc-add').disabled = !(rs && $('fbc-bat').checked); };
+  $('fbc-game').onchange = syncBat; $('fbc-bat').onchange = syncBat; syncBat();
+  $('fbc-add').onclick = () => addOther();
+  $('fbc-off').onclick = () => { const st = fbState(); st.cands = null; fbSave(st); $('fbc-out').textContent = 'Back to searching every possible number.'; paint(); };
+  $('fbc-go').onclick = () => {
+    const game = $('fbc-game').value, tid = parseInt($('fbc-tid').value, 10), w1 = up($('fbc-w1').value), w2 = up($('fbc-w2').value), bat = $('fbc-bat').checked;
+    const others = [...$('fbc-others').querySelectorAll('.fbc-o')].map(r => [up(r.querySelector('.o1').value), up(r.querySelector('.o2').value)]).filter(([a, b]) => a || b);
+    const W2 = FB_WORDS.l.concat(FB_WORDS.h), bad = [];
+    if (!(tid >= 0 && tid <= 65535)) bad.push('Trainer ID should be 0–65535');
+    for (const [a, b] of [[w1, w2], ...others]){ if (!FB_WORDS.c.includes(a)) bad.push(`“${a || '?'}” isn’t a starting trend word`); if (!W2.includes(b)) bad.push(`“${b || '?'}” isn’t a trend second word`); }
+    if (bad.length){ $('fbc-out').innerHTML = esc(bad.join(' · ')) + '. If the words really are what Dewford shows, the phrase was changed and this shortcut can’t be used.'; return; }
+    const res = game === 'e' ? engine.deadOrEmerald(tid, w1, w2, true) : bat ? engine.liveBattery(tid, w1, w2, others) : engine.deadOrEmerald(tid, w1, w2, false);
+    const st = fbState(); st.calc = { game, tid, bat, w1, w2, others }; st.cands = res.filter(x => x >= 0); fbSave(st);
+    $('fbc-out').innerHTML = st.cands.length ? `Likely numbers: ${st.cands.map(x => `<code>${x.toString(16).toUpperCase().padStart(4, '0')}</code>`).join(' ')}. The map now only considers these; fish a bright gold tile to narrow it to one.`
+      : 'No match. Double-check the Trainer ID and both words (and the battery setting).';
+    paint(); };
+  $('fb-jump').onclick = () => { const t = map.querySelector('.fbt.sure') || [...map.querySelectorAll('.fbt.maybe')].sort((a, b) => b.style.getPropertyValue('--p') - a.style.getPropertyValue('--p'))[0] || map.querySelector('.fbt.yes');
+    if (t) t.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }); };
+  paint();
+}
+$('feebas-open').addEventListener('click', openFeebas);
+
+// ---------- Feebas tiles for Diamond / Pearl / Platinum (Mt. Coronet B1F lake, 18 × 34 grid) ----------
+const FB4_BLOCKED = new Set([[3,16],[4,4],[10,7],[12,9],[12,10],[12,11],[12,12],[12,13],[12,14],[12,15],[13,9],[13,10],[13,11],[13,12],[13,13],[13,14],[13,15],[14,9],[14,10],[14,11],[14,12],[14,13],[14,14],[14,15],[15,3],[15,4],[15,9],[15,10],[15,11],[15,12],[15,13],[15,14],[15,15],[16,3],[16,4],[16,9],[16,10],[16,11],[16,12],[16,13],[16,14],[16,15],[17,9],[17,10],[17,11],[17,12],[17,13],[17,14],[17,15],[18,9],[18,10],[18,11],[18,12],[18,13],[18,14],[18,15],[19,13],[19,14],[20,13],[20,14],[23,14],[23,15],[23,16],[24,14],[24,15],[24,16],[25,14],[25,15],[25,16],[27,11],[28,4],[28,5],[28,6],[29,4],[29,5],[29,6],[30,4],[30,5],[30,6],[30,13],[30,14],[31,13],[31,14],[32,3]].map(([r, c]) => r + ',' + c));
+const FB4_KEY = LS_KEY + ':feebas4';
+function fb4Load(){ try { const v = JSON.parse(localStorage.getItem(FB4_KEY) || '{}'); return Array.isArray(v.spots) ? v.spots : [[], [], [], []]; } catch(e){ return [[], [], [], []]; } }
+function fb4Save(spots){ try { localStorage.setItem(FB4_KEY, JSON.stringify({ spots })); } catch(e) {} }
+function openFeebas4(){
+  const el = $('detail'), body = $('d-body'); detailFor = '__feebas4'; ovShow(); document.body.style.overflow = 'hidden';
+  el.querySelector('.dsheet').scrollTop = 0;
+  let spots = fb4Load(); while (spots.length < 4) spots.push([]);
+  const fields = spots.map((s, i) => `<div class="fb4row"><b>Spot ${i + 1}</b>
+      <label>Row <input type="number" inputmode="numeric" min="1" max="34" data-i="${i}" data-k="0" value="${s[0] || ''}"></label>
+      <label>Column <input type="number" inputmode="numeric" min="1" max="18" data-i="${i}" data-k="1" value="${s[1] || ''}"></label>
+      <span class="fb4msg" id="fb4m-${i}"></span></div>`).join('');
+  let cells = '';
+  for (let r = 1; r <= 34; r++) for (let c = 1; c <= 18; c++)
+    cells += `<button type="button" class="fb4c${FB4_BLOCKED.has(r + ',' + c) ? ' rock' : ''}" data-r="${r}" data-c="${c}" aria-label="Row ${r}, column ${c}"></button>`;
+  body.innerHTML = `<div class="dhead"><div><div class="eyebrow">Diamond · Pearl · Platinum</div><h2 id="d-name">Feebas tiles</h2></div></div>
+    <p class="hint">Mt. Coronet B1F lake, counted like your tool: <b>row from the top, column from the left</b> (18 columns × 34 rows). Feebas sits on 4 of the 528 open water tiles and the tiles change every day. Type the rows and columns in, or tap the grid to fill the next empty spot. Shaded tiles are rocks and the island, where Feebas can’t be.</p>
+    <div class="fb4fields">${fields}</div>
+    <div class="row"><button type="button" class="more" id="fb4-clear">Clear (new day)</button><span class="hint" id="fb4-count"></span>
+      <label class="fb4art"><input type="checkbox" id="fb4-art"> Show game art</label></div>
+    <div class="fb4wrap" id="fb4-wrap"><div class="fb4grid" id="fb4-grid">${cells}</div></div>`;
+  const paint = () => {
+    const on = new Map(); spots.forEach((s, i) => { if (s[0] && s[1]) on.set(s[0] + ',' + s[1], i + 1); });
+    for (const b of $('fb4-grid').children){ const k = b.dataset.r + ',' + b.dataset.c, n = on.get(k);
+      b.classList.toggle('on', !!n); b.textContent = n || ''; }
+    spots.forEach((s, i) => { const m = $('fb4m-' + i), [r, c] = s;
+      m.textContent = !r && !c ? '' : !(r >= 1 && r <= 34 && c >= 1 && c <= 18) ? 'Off the grid' : FB4_BLOCKED.has(r + ',' + c) ? 'That’s a rock tile, check the numbers' : '✓';
+      m.className = 'fb4msg' + (m.textContent === '✓' ? ' ok' : m.textContent ? ' bad' : ''); });
+    $('fb4-count').textContent = `${on.size} of 4 entered`;
+  };
+  body.querySelectorAll('.fb4fields input').forEach(inp => inp.oninput = () => {
+    const i = +inp.dataset.i, k = +inp.dataset.k, v = parseInt(inp.value, 10);
+    spots[i][k] = Number.isFinite(v) ? v : undefined; fb4Save(spots); paint(); });
+  $('fb4-grid').onclick = e => { const b = e.target.closest('.fb4c'); if (!b || b.classList.contains('rock')) return;
+    const r = +b.dataset.r, c = +b.dataset.c, at = spots.findIndex(s => s[0] === r && s[1] === c);
+    if (at >= 0) spots[at] = []; else { const free = spots.findIndex(s => !(s[0] && s[1])); if (free < 0) return; spots[free] = [r, c]; }
+    fb4Save(spots); body.querySelectorAll('.fb4fields input').forEach(inp => { const v = spots[+inp.dataset.i][+inp.dataset.k]; inp.value = v || ''; }); paint(); };
+  const artKey = FB4_KEY + ':art'; let art = false; try { art = localStorage.getItem(artKey) === '1'; } catch(e) {}
+  $('fb4-art').checked = art; $('fb4-wrap').classList.toggle('art', art);
+  $('fb4-art').onchange = e => { $('fb4-wrap').classList.toggle('art', e.target.checked); try { localStorage.setItem(artKey, e.target.checked ? '1' : '0'); } catch(err) {} };
+  $('fb4-clear').onclick = () => { spots = [[], [], [], []]; fb4Save(spots); body.querySelectorAll('.fb4fields input').forEach(inp => inp.value = ''); paint(); };
+  paint();
+}
+$('feebas4-open').addEventListener('click', openFeebas4);
+
+// ---------- Honey trees (Diamond / Pearl / Platinum), rules from the Platinum decompilation (pret/pokeplatinum) ----------
+const HT = [ // tree index (game order), name, where, [x, y] on the Town Map (from the map matrix)
+  ["Route 205 (south)", "Between Floaroma Town and Valley Windworks", [50.5, 102.5]],
+  ["Route 205 (north)", "Just south of Eterna Forest", [64.5, 81.5]],
+  ["Route 206", "Under the Cycling Road, south of Eterna City", [71.5, 106.0]],
+  ["Route 207", "East of Oreburgh City, at the foot of Mt. Coronet", [75.0, 123.5]],
+  ["Route 208", "Between Mt. Coronet and Hearthome City", [96.0, 123.5]],
+  ["Route 209", "North of Hearthome, toward Solaceon Town", [125.19999999999999, 121.2]],
+  ["Route 210 (south)", "North of Solaceon Town, in the tall grass", [127.5, 95.5]],
+  ["Route 210 (north)", "In the fog, past the Psyduck", [120.5, 81.5]],
+  ["Route 211 (east)", "East side of Mt. Coronet, below Celestic Town", [99.5, 81.5]],
+  ["Route 212 (north)", "South of Hearthome, in the rain", [106.5, 137.5]],
+  ["Route 212 (south)", "The marshy stretch toward Pastoria", [117.0, 151.5]],
+  ["Route 213", "The beach east of Pastoria City", [155.5, 148.0]],
+  ["Route 214", "South of Veilstone City", [162.5, 116.5]],
+  ["Route 215", "Rainy route between Route 210 and Veilstone", [141.5, 95.5]],
+  ["Route 218", "West of Jubilife City, toward Canalave", [26.0, 130.5]],
+  ["Route 221", "South-east of Sandgem, near Pal Park", [64.5, 165.5]],
+  ["Route 222", "Between Valor Lakefront and Sunyshore City", [176.5, 137.5]],
+  ["Valley Windworks", "Outside the wind farm", [57.5, 109.5]],
+  ["Eterna Forest", "Outside, by the forest edge", [54.0, 85.0]],
+  ["Fuego Ironworks", "Outside the ironworks (surf from Route 205)", [43.5, 95.5]],
+  ["Floaroma Meadow", "The meadow north of Floaroma Town", [36.0, 95.5]] ];
+const HT_TOWNS = [["Twinleaf", "1x1_SQUARE", "blue", 26, 155], ["Sandgem", "1x1_SQUARE", "blue", 40, 148], ["Floaroma", "VERTICAL", "blue", 40, 102], ["Solaceon", "HORIZONTAL", "blue", 127, 106], ["Celestic", "1x1_SQUARE", "blue", 103, 78], ["Survival Area", "1x1_SQUARE", "blue", 145, 36], ["Resort Area", "1x1_SQUARE", "blue", 180, 64], ["Jubilife", "2x2_SQUARE", "red", 36, 130], ["Canalave", "VERTICAL", "red", 12, 123], ["Oreburgh", "TOP_RIGHT_ANGLE", "red", 65, 130], ["Eterna", "TOP_LEFT_ANGLE", "red", 71, 81], ["Hearthome", "2x2_SQUARE", "red", 106, 116], ["Pastoria", "2x2_SQUARE", "red", 134, 144], ["Veilstone", "2x2_SQUARE", "red", 155, 95], ["Sunyshore", "2x2_SQUARE", "red", 190, 130], ["Snowpoint", "VERTICAL", "red", 82, 11], ["Fight Area", "HORIZONTAL", "red", 142, 57], ["Pal Park", "SMALL_RECTANGLE", "red", 68, 162], ["Pokémon League", "SMALL_RECTANGLE", "red", 187, 92], ["", "1x1_SQUARE", "red", 187, 85]]; // Fly points: name, shape, colour, x, y (from the game)
+// Group odds: normal tree 70% A / 20% B / 10% nothing; Munchlax tree 20% A / 70% B / 9% nothing / 1% Munchlax.
+const HT_GROUP = { normal: { A: .70, B: .20, N: .10, C: 0 }, munch: { A: .20, B: .70, N: .09, C: .01 } };
+// How much the tree shakes when you walk up (0-3), per group
+const HT_SHAKE = { C: [.01, .01, .05, .93], B: [.01, .20, .75, .04], A: [.20, .60, .19, .01], N: [.80, .18, .01, .01] };
+const HT_TABLE = { // slot rates 40/20/20/10/5/5 already summed per species
+  dp: { A: { Wurmple: 40, 'Silcoon (D) / Cascoon (P)': 20, Combee: 20, Burmy: 10, Cherubi: 5, Aipom: 5 }, B: { Combee: 40, Burmy: 20, Cherubi: 20, Aipom: 10, Heracross: 5, Wurmple: 5 } },
+  pt: { A: { Combee: 40, Wurmple: 20, Burmy: 20, Cherubi: 10, Aipom: 10 }, B: { Burmy: 40, Cherubi: 20, Combee: 20, Aipom: 15, Heracross: 5 } } };
+function htMunchlaxTrees(tid, sid){ // IsMunchlaxTree(): the 4 bytes of the 32-bit trainer ID, each mod 21, de-duplicated by stepping up
+  const id = ((sid & 0xffff) << 16 | (tid & 0xffff)) >>> 0, t = [id >>> 24 & 255, id >>> 16 & 255, id >>> 8 & 255, id & 255].map(b => b % 21);
+  for (let i = 1; i < 4; i++) for (let j = 0; j < i; j++) if (t[j] === t[i]){ t[i]++; if (t[i] >= 21) t[i] = 0; }
+  return t; }
+const HT_KEY = LS_KEY + ':honey';
+function htLoad(){ try { return Object.assign({ ver: 'pt', tid: '', sid: '', logs: {} }, JSON.parse(localStorage.getItem(HT_KEY) || '{}')); } catch(e){ return { ver: 'pt', tid: '', sid: '', logs: {} }; } }
+function htSave(st){ try { localStorage.setItem(HT_KEY, JSON.stringify(st)); } catch(e) {} }
+function htObsLik(ver, obs, kind){ // P(what you saw | tree kind)
+  const T = HT_TABLE[ver], g = HT_GROUP[kind]; let p = 0;
+  for (const grp of ['A', 'B', 'C', 'N']){ if (!g[grp]) continue;
+    let ps = obs.mon === 'Nothing' ? (grp === 'N' ? 1 : 0) : obs.mon === 'Munchlax' ? (grp === 'C' ? 1 : 0) : grp === 'A' || grp === 'B' ? ((T[grp][obs.mon] || 0) / 100) : 0;
+    if (obs.shake !== '' && obs.shake != null) ps *= HT_SHAKE[grp][+obs.shake];
+    p += g[grp] * ps; }
+  return p; }
+function htPosterior(ver, logs){ let lm = Math.log(4 / 21), ln = Math.log(17 / 21);
+  for (const o of logs || []){ if (o.mon === 'Munchlax') return 1; const a = htObsLik(ver, o, 'munch'), b = htObsLik(ver, o, 'normal'); if (a > 0) lm += Math.log(a); else return 0; if (b > 0) ln += Math.log(b); else return 1; }
+  return 1 / (1 + Math.exp(ln - lm)); }
+function openHoney(){
+  const el = $('detail'), body = $('d-body'); detailFor = '__honey'; ovShow(); document.body.style.overflow = 'hidden';
+  el.querySelector('.dsheet').scrollTop = 0; el.querySelector('.dsheet').classList.add('wide');
+  let st = htLoad(), sel = null;
+  const mons = () => ['Nothing', ...new Set([...Object.keys(HT_TABLE[st.ver].A), ...Object.keys(HT_TABLE[st.ver].B)]), 'Munchlax'];
+  body.innerHTML = `<div class="dhead"><div><div class="eyebrow">Diamond · Pearl · Platinum</div><h2 id="d-name">Honey trees</h2></div></div>
+    <p class="hint">Slather Honey on any of the 21 trees, come back after <b>6 hours</b> (and within 24) and walk up to it. Four of the trees are your <b>Munchlax trees</b>, picked from your Trainer ID <i>and</i> Secret ID; only those can ever give Munchlax, at 1% a slather.</p>
+    <div class="seg htver" role="group" aria-label="Game"><button type="button" data-v="dp">Diamond / Pearl</button><button type="button" data-v="pt">Platinum</button></div>
+    <div class="htcols">
+      <div class="htmapbox"><div class="htzoom" id="ht-zoomwrap"><div class="htmapwrap"><img src="sinnoh_map.png" alt="" class="htmapimg"><svg id="ht-map" viewBox="0 0 216 168" role="img" aria-label="Sinnoh Town Map with the 21 honey trees"></svg></div></div><div class="row"><button type="button" class="more" id="ht-zoom">Zoom in</button></div>
+        <p class="src">The Town Map from Platinum, rebuilt from the game’s own graphics; tree spots come from the game’s map layout. Tap a tree.</p></div>
+      <div>
+        <div class="htcard"><h3>Find your Munchlax trees</h3>
+          <div class="fbcgrid"><label>Trainer ID <input id="ht-tid" type="number" inputmode="numeric" min="0" max="65535" placeholder="on your Trainer Card"></label>
+          <label>Secret ID <input id="ht-sid" type="number" inputmode="numeric" min="0" max="65535" placeholder="hidden; see below"></label></div>
+          <div id="ht-calc" class="hint"></div>
+          <p class="hint">No Secret ID? Use the tracker: log what each tree gives (and how hard it shook when you walked up). Munchlax trees give the <b>uncommon</b> group 70% of the time instead of 20%, so after a few slathers the app shows which trees are likely yours. Rotate between trees: slathering the same tree twice in a row repeats its last result 90% of the time.</p></div>
+        <div class="htcard" id="ht-tree"></div>
+      </div>
+    </div>
+    <div class="htcard"><h3>What the trees attract</h3><div id="ht-table"></div></div>
+    <div class="htcard"><h3>All 21 trees</h3><div class="htlist" id="ht-list"></div></div>
+    <p class="src">Odds, tree order and the Munchlax rule are from the Platinum decompilation (pret/pokeplatinum); species tables match PokeAPI for each version. Brilliant Diamond / Shining Pearl work differently and aren’t covered here.</p>`;
+  const svg = $('ht-map');
+  const paint = () => {
+    for (const b of body.querySelectorAll('.htver button')) b.setAttribute('aria-pressed', b.dataset.v === st.ver);
+    const tid = parseInt(st.tid, 10), sid = parseInt(st.sid, 10), known = tid >= 0 && tid <= 65535 && sid >= 0 && sid <= 65535;
+    const mt = known ? htMunchlaxTrees(tid, sid) : [];
+    $('ht-calc').innerHTML = known ? `Your Munchlax trees: ${mt.map(i => `<b>#${i + 1} ${esc(HT[i][0])}</b>`).join(', ')}.` : 'Enter both IDs to see your four Munchlax trees on the map.';
+    const post = HT.map((_, i) => known ? (mt.includes(i) ? 1 : 0) : htPosterior(st.ver, st.logs[i]));
+    const shp = { '1x1_SQUARE': [7, 7], VERTICAL: [7, 14], HORIZONTAL: [14, 7], '2x2_SQUARE': [14, 14], TOP_LEFT_ANGLE: [14, 14], TOP_RIGHT_ANGLE: [14, 14], SMALL_RECTANGLE: [8, 5] };
+    let g = HT_TOWNS.map(([n, sh, col, x, y]) => { const [w, h] = shp[sh] || [7, 7], cls = 'httown ' + col;
+      const body = sh === 'TOP_LEFT_ANGLE' ? `<path class="${cls}" d="M${x},${y}h${w}v${h / 2}h-${w / 2}v${h / 2}h-${w / 2}z"/>`
+        : sh === 'TOP_RIGHT_ANGLE' ? `<path class="${cls}" d="M${x},${y}h${w}v${h}h-${w / 2}v-${h / 2}h-${w / 2}z"/>`
+        : `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="1.6"/>`;
+      return body + (n ? `<text class="htlabel" x="${x + w / 2}" y="${y - 2}" text-anchor="middle">${esc(n)}</text>` : ''); }).join('');
+    g += HT.map(([n, , [x, y]], i) => { const p = post[i], cls = p >= .999 ? ' munch' : p > .45 ? ' likely' : (st.logs[i] || []).length ? ' logged' : '';
+      return `<g class="httree${cls}${sel === i ? ' sel' : ''}" data-i="${i}" tabindex="0" role="button" aria-label="Tree ${i + 1}, ${esc(n)}"><circle cx="${x}" cy="${y}" r="5.2"/><text x="${x}" y="${y + 2.1}" text-anchor="middle">${i + 1}</text></g>`; }).join('');
+    svg.innerHTML = g;
+    const T = HT_TABLE[st.ver];
+    const row = (grp) => Object.entries(T[grp]).map(([m, p]) => `<span>${esc(m)} <b>${p}%</b></span>`).join('');
+    const tot = (kind, m) => (['A', 'B'].reduce((a, grp) => a + HT_GROUP[kind][grp] * (T[grp][m] || 0), 0)).toFixed(1);
+    const all = [...new Set([...Object.keys(T.A), ...Object.keys(T.B)])];
+    $('ht-table').innerHTML = `<div class="htgrp"><b>Common group</b>${row('A')}</div><div class="htgrp"><b>Uncommon group</b>${row('B')}</div><div class="htgrp"><b>Munchlax group</b><span>Munchlax <b>100%</b></span></div>
+      <table class="httab"><thead><tr><th>Per slather</th><th>Normal tree</th><th>Your Munchlax tree</th></tr></thead><tbody>
+      ${all.map(m => `<tr><td>${esc(m)}</td><td>${tot('normal', m)}%</td><td>${tot('munch', m)}%</td></tr>`).join('')}
+      <tr><td>Munchlax</td><td>0%</td><td><b>1%</b></td></tr><tr><td>Nothing</td><td>10%</td><td>9%</td></tr></tbody></table>
+      <p class="hint">Tell-tale shaking when you walk up: Munchlax almost always shakes the tree a lot (3), the uncommon group usually 2, the common group usually 1, and an empty tree stays still.</p>`;
+    $('ht-list').innerHTML = HT.map(([n, where], i) => { const p = post[i], k = (st.logs[i] || []).length;
+      return `<button type="button" class="htrow${sel === i ? ' sel' : ''}" data-i="${i}"><b>#${i + 1} ${esc(n)}</b><span>${esc(where)}</span>
+        <span class="htp${p >= .999 ? ' munch' : p > .45 ? ' likely' : ''}">${known ? (p ? 'Munchlax tree' : 'Normal tree') : k ? `${Math.round(p * 100)}% Munchlax tree · ${k} logged` : 'Not logged yet'}</span></button>`; }).join('');
+    const tc = $('ht-tree');
+    if (sel === null){ tc.innerHTML = '<h3>Tree log</h3><p class="hint">Tap a tree on the map or in the list to log what it gave you.</p>'; return; }
+    const logs = st.logs[sel] || [];
+    tc.innerHTML = `<h3>#${sel + 1} ${esc(HT[sel][0])}</h3><p class="hint">${esc(HT[sel][1])}</p>
+      <div class="fbcgrid"><label>It gave me <select id="ht-mon">${mons().map(m => `<option>${esc(m)}</option>`).join('')}</select></label>
+      <label>How hard it shook <select id="ht-shake"><option value="">Didn’t notice</option><option value="0">Still (0)</option><option value="1">A little (1)</option><option value="2">Some (2)</option><option value="3">A lot (3)</option></select></label></div>
+      <div class="row"><button type="button" class="more go" id="ht-add">Log it</button>${logs.length ? '<button type="button" class="more" id="ht-undo">Undo last</button>' : ''}</div>
+      <p class="hint">${logs.length ? 'Logged: ' + logs.map(o => esc(o.mon) + (o.shake !== '' && o.shake != null ? ` (shook ${o.shake})` : '')).join(', ') : 'Nothing logged for this tree yet.'}</p>`;
+    $('ht-add').onclick = () => { (st.logs[sel] = st.logs[sel] || []).push({ mon: $('ht-mon').value, shake: $('ht-shake').value }); htSave(st); paint(); };
+    if ($('ht-undo')) $('ht-undo').onclick = () => { st.logs[sel].pop(); htSave(st); paint(); };
+  };
+  const pick = e => { const t = e.target.closest('[data-i]'); if (!t) return; sel = +t.dataset.i; paint(); $('ht-tree').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+  $('ht-zoom').onclick = () => { const z = $('ht-zoomwrap').classList.toggle('on'); $('ht-zoom').textContent = z ? 'Zoom out' : 'Zoom in'; };
+  svg.addEventListener('click', pick); $('ht-list').addEventListener('click', pick);
+  svg.addEventListener('keydown', e => { if (e.key === 'Enter') pick(e); });
+  body.querySelector('.htver').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.ver = b.dataset.v; htSave(st); paint(); };
+  $('ht-tid').value = st.tid; $('ht-sid').value = st.sid;
+  $('ht-tid').oninput = e => { st.tid = e.target.value; htSave(st); paint(); };
+  $('ht-sid').oninput = e => { st.sid = e.target.value; htSave(st); paint(); };
+  paint();
+}
+$('honey-open').addEventListener('click', openHoney);
+
+try { history.replaceState({ i: 0, view: 'home' }, ''); } catch(e){ H.ok = false; }
+render();
+{ const h0 = location.hash.slice(1); if (byId[h0]) goDex(h0); }
+if (Object.keys(prog).length) status('local', 'Saved on this device');
+connect();
+})();
+</script>
