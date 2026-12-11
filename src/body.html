@@ -60,6 +60,9 @@
       </div>
       <div class="meters" id="meters"></div>
     </div>
+    <div class="seg tabs" id="tabs" role="group" aria-label="View" hidden>
+      <button type="button" data-t="boxes">Boxes</button><button type="button" data-t="world">World</button>
+    </div>
     <div class="tools">
       <div class="seg filt" role="group" aria-label="Show">
         <button type="button" data-f="all" id="f-all">All</button>
@@ -75,6 +78,7 @@
       <div id="confirm"></div>
     </details>
     <div id="boxes" class="boxes"></div>
+    <div id="world" class="world" hidden></div>
   </main>
   <nav class="dexbar" id="dexbar" aria-label="Navigation" hidden>
     <button type="button" id="nb-back" class="backbtn" aria-label="Back"><b aria-hidden="true">‹</b><span>Back</span></button>
@@ -158,7 +162,7 @@ async function connect(){
 }
 
 // ---------- view state ----------
-const ui = { view: 'home', gen: null, dex: null, last: null, mode: 'r', f: 'all', q: '', confirm: null };
+const ui = { view: 'home', gen: null, dex: null, tab: 'boxes', last: null, mode: 'r', f: 'all', q: '', confirm: null };
 try { const v = JSON.parse(localStorage.getItem(LS_KEY + ':ui') || '{}'); Object.assign(ui, { mode: v.mode || 'r', f: v.f || 'all' }); if (v.dex && byId[v.dex]) ui.last = v.dex; } catch(e) {}
 function saveUi(){ try { localStorage.setItem(LS_KEY + ':ui', JSON.stringify({ mode: ui.mode, f: ui.f, dex: ui.dex || ui.last })); } catch(e) {} }
 
@@ -268,6 +272,12 @@ function renderMain(){
   $('hint').textContent = `${d.cross ? 'Hold any entry for details. Tap once when you’re holding the pre-evolution with this origin, again when it’s evolved. Rows tagged Wait have no game that can do it yet.' : `Tap a Pokémon to mark it ${sh ? 'shiny-caught' : 'caught'}. Boxes hold 30, like Pokémon HOME. Hold (or right-click) any Pokémon for where to find it, catch rate and warnings.`}`;
 
   $('legend').innerHTML = methodLegend(d);
+  const canWorld = !d.cross && !d.shiny && !!VERS[d.id];
+  if (!canWorld) ui.tab = 'boxes';
+  $('tabs').hidden = !canWorld; for (const b of $('tabs').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.t === ui.tab);
+  const inWorld = ui.tab === 'world';
+  document.querySelector('.main .tools').hidden = inWorld; $('key').hidden = inWorld; $('boxes').hidden = inWorld; $('world').hidden = !inWorld;
+  if (inWorld) return renderWorld(d);
   const list = visible(d), mk = K(d);
   const host = $('boxes'); host.className = 'boxes m-' + mk;
   if (!list.length){ host.innerHTML = `<p class="empty">${ui.q ? 'No Pokémon match that search in this dex.' : ui.f === 'need' ? 'Nothing missing here. This one is complete.' : 'Nothing marked yet. Tap a Pokémon under All to start.'}</p>`; return; }
@@ -303,6 +313,120 @@ function renderConfirm(){
 
 function render(){ const g = GEN[ui.gen]; $('app').className = 'app v-' + ui.view; $('app').style.setProperty('--g', g ? g.color : 'var(--accent)');
   renderSide(); renderMain(); renderConfirm(); renderBar(); }
+
+
+// ---------- World: every place in a dex's games, with the Pokémon found there and the same tick boxes ----------
+// Built from the per-version encounter files. A tick here is the same mark as in the boxes, so the two always agree.
+function methLetter(m){ m = m.toLowerCase();
+  if (/shadow|snag/.test(m)) return 'a'; if (/gift|bonus|channel/.test(m)) return 'p'; if (/roam/.test(m)) return 'v'; if (/sos/.test(m)) return 'c';
+  if (/radar/.test(m)) return 'z'; if (/dark grass|double/.test(m)) return '2'; if (/shaking|rustling/.test(m)) return 's';
+  if (/rippling|bubbling/.test(m)) return /rod|fish/.test(m) ? 'j' : 'q'; if (/rod|fish/.test(m)) return 'f'; if (/surf|seaweed|diving/.test(m)) return 'w';
+  if (/rock smash/.test(m)) return 'r'; if (/headbutt|tree|honey/.test(m)) return 'h'; if (/dust/.test(m)) return 'k'; if (/grotto/.test(m)) return 't';
+  if (/one-time|static|scan|wormhole/.test(m)) return 'o'; if (/trade/.test(m)) return ''; return 'g'; }
+const WORLD = {};  // dex id -> Promise of the location list
+const wopen = {};  // dex id -> Set of open location names
+function rateText(r){ if (r == null) return ''; if (typeof r === 'number') return r + '%'; const v = r.map(x => x[1]).filter(x => x != null); return v.length ? (r.length > 1 ? 'up to ' : '') + Math.max(...v) + '%' : ''; }
+function rateFull(r){ return r == null ? '' : typeof r === 'number' ? r + '%' : r.map(([c, v]) => c + (v != null ? ' ' + v + '%' : '')).join(', '); }
+function buildWorld(d){
+  return WORLD[d.id] || (WORLD[d.id] = (async () => {
+    const vers = VERS[d.id]; const files = await Promise.all(vers.map(loadVer)); if (!vNames) vNames = await getJSON('enc/versions.json') || {};
+    const locs = new Map(), seen = new Set();
+    for (const [num, k, , , ref] of d.e){ if (k.startsWith('t:')) continue; const m = MONS[ref || k];
+      vers.forEach((v, i) => { for (const [place, meth, lo, hi, rate, warn] of ((files[i] || {})[m.p] || [])){
+        const [base, ...rest] = place.split(' · '), area = rest.join(' · ');
+        if (!locs.has(base)) locs.set(base, new Map()); const L = locs.get(base);
+        if (!L.has(k)) L.set(k, []); const rows = L.get(k), sig = [area, meth, lo, hi, rateText(rate), (warn || []).join()].join('|');
+        let r = rows.find(x => x.sig === sig); if (!r) rows.push(r = { sig, area, meth, lo, hi, rate, warn: warn || [], v: [] }); if (!r.v.includes(v)) r.v.push(v); seen.add(k); } }); }
+    const list = [...locs].map(([name, mons]) => ({ name, mons: [...mons].map(([k, rows]) => ({ k, rows })) }));
+    const rt = n => { const m = /^Route (\d+)/.exec(n); return m ? [0, +m[1]] : [1, 0]; };
+    list.sort((a, b) => { const x = rt(a.name), y = rt(b.name); return x[0] - y[0] || x[1] - y[1] || a.name.localeCompare(b.name, undefined, { numeric: true }); });
+    const rest = d.e.filter(x => !x[1].startsWith('t:') && !seen.has(x[1]));
+    return { vers, list, rest };
+  })());
+}
+const wui = { sort: 'route', need: false, q: '' };
+function worldMapPanel(d){
+  const sinnoh = /^(pt-sinnoh|ds-nat)$/.test(d.id);
+  return `<div class="wmap" id="wmap"><div class="wmt"><b>Map</b><span>Your own screenshots of the game’s maps live here. Nothing is uploaded; they stay on this device.</span></div>
+    <div class="wmbtns"><div id="wmthumb"></div>
+      <label class="more" for="wmfile">Add or replace map</label><input type="file" id="wmfile" accept="image/*" hidden>
+      <button type="button" class="more" id="wmdel" hidden>Remove</button>
+      ${sinnoh ? '<button type="button" class="more" onclick="document.getElementById(\'honey-open\').click()">Sinnoh Town Map</button>' : ''}</div></div>`;
+}
+async function renderWorld(d){
+  const host = $('world'); const id = d.id;
+  if (host.dataset.d !== id){ host.dataset.d = id; host.innerHTML = '<p class="hint">Loading places…</p>'; }
+  const W = await buildWorld(d); if (ui.dex !== id || ui.tab !== 'world') return;
+  const set = S(d), open = wopen[id] || (wopen[id] = new Set()), q = wui.q.trim().toLowerCase();
+  const nm = k => MONS[(d.e.find(x => x[1] === k) || [])[4] || k].n.toLowerCase();
+  const stat = L => { const t = L.mons.length, got = L.mons.filter(m => set.has(m.k)).length; return { t, got, miss: t - got }; };
+  let cards = W.list.map(L => ({ L, st: stat(L) }));
+  const finished = cards.filter(c => c.st.miss === 0).length;
+  if (wui.sort === 'miss') cards.sort((a, b) => b.st.miss - a.st.miss);
+  if (q) cards = cards.filter(c => c.L.name.toLowerCase().includes(q) || c.L.mons.some(m => nm(m.k).includes(q)));
+  if (wui.need) cards = cards.filter(c => c.st.miss > 0);
+  const vname = v => VXN[v] || vNames[v] || v, multi = W.vers.length > 1;
+  const row = (e, m) => { const mo = MONS[e[4] || m.k], got = set.has(m.k);
+    return `<li class="wmon${got ? ' got' : ''}"><button type="button" class="wchk" data-k="${esc(m.k)}" aria-pressed="${got}" aria-label="${esc(mo.n)} caught"><i></i></button>
+      <span class="wspr" style="${spriteStyle(mo.i, false)}"></span>
+      <span class="wnm"><b>${esc(mo.n)}${mo.f ? ' <small>' + esc(mo.f) + '</small>' : ''}</b>${m.rows.map(r => { const ml = methLetter(r.meth);
+        return `<span class="wrow" title="${esc(rateFull(r.rate))}">${ml ? `<svg class="mi" style="color:${METH[ml][1]}" aria-hidden="true"><use href="#m-${ml}"/></svg>` : ''}${esc(r.area ? r.area + ' · ' : '')}${esc(r.meth)} · Lv ${r.lo}${r.hi !== r.lo ? '–' + r.hi : ''}${r.rate != null ? ' · ' + esc(rateText(r.rate)) : ''}${multi && r.v.length < W.vers.length ? ' ' + r.v.map(v => { const [ab, bg, fg] = VX[v] || [v, '#888', '#fff']; return `<i class="vchip" style="background:${bg};color:${fg}" title="${esc(vname(v))}">${ab}</i>`; }).join('') : ''}${r.warn.length ? ' <span class="wchip">⚠ ' + esc(r.warn.join(', ')) + '</span>' : ''}</span>`; }).join('')}</span></li>`; };
+  const ent = k => d.e.find(x => x[1] === k);
+  const card = ({ L, st }) => { const shown = wui.need ? L.mons.filter(m => !set.has(m.k)) : L.mons;
+    return `<details class="wloc${st.miss === 0 ? ' done' : ''}" data-loc="${esc(L.name)}"${open.has(L.name) || q ? ' open' : ''}><summary><span class="wn">${esc(L.name)}</span><span class="wc">${st.miss === 0 ? '✓ ' : ''}${st.got}/${st.t}</span>
+      <span class="bar"><b style="width:${pct(st.got, st.t)}%"></b></span></summary><ul>${shown.map(m => row(ent(m.k), m)).join('')}</ul></details>`; };
+  let restHtml = '';
+  const rest = W.rest.filter(e => !q || MONS[e[4] || e[1]].n.toLowerCase().includes(q) || 'other'.includes(q));
+  if (rest.length && !(wui.need && rest.every(e => set.has(e[1])))){ const got = W.rest.filter(e => set.has(e[1])).length;
+    const why = c => ({ e: 'Evolve', b: 'Breed', n: 'Not in these games', p: 'Gift or event', o: 'One-time' }[c] || 'Special');
+    restHtml = `<details class="wloc other${got === W.rest.length ? ' done' : ''}" data-loc="__rest"${open.has('__rest') || q ? ' open' : ''}><summary><span class="wn">Evolution, breeding and other</span><span class="wc">${got === W.rest.length ? '✓ ' : ''}${got}/${W.rest.length}</span>
+      <span class="bar"><b style="width:${pct(got, W.rest.length)}%"></b></span></summary><ul>${rest.filter(e => !wui.need || !set.has(e[1])).map(e => { const mo = MONS[e[4] || e[1]], c = ((d.mt || {})[e[1]] || '')[0], got = set.has(e[1]);
+        return `<li class="wmon${got ? ' got' : ''}"><button type="button" class="wchk" data-k="${esc(e[1])}" aria-pressed="${got}" aria-label="${esc(mo.n)} caught"><i></i></button><span class="wspr" style="${spriteStyle(mo.i, false)}"></span>
+          <span class="wnm"><b>${esc(mo.n)}${mo.f ? ' <small>' + esc(mo.f) + '</small>' : ''}</b><span class="wrow">${c && METH[c] ? `<svg class="mi" style="color:${METH[c][1]}" aria-hidden="true"><use href="#m-${c}"/></svg>` : ''}${esc(e[2] ? e[2].split(' · ')[0] : why(c))}</span></span></li>`; }).join('')}</ul></details>`; }
+  const best = W.list.map(L => ({ n: L.name, m: stat(L).miss })).filter(x => x.m > 0).sort((a, b) => b.m - a.m).slice(0, 4);
+  const y = window.scrollY;
+  host.innerHTML = `${worldMapPanel(d)}
+    <div class="wsum"><div><b>${finished}</b> of ${W.list.length} places finished</div>${best.length ? `<div class="wbest"><span>Most still missing:</span>${best.map(b => `<button type="button" data-go="${esc(b.n)}">${esc(b.n)} <em>${b.m}</em></button>`).join('')}</div>` : ''}</div>
+    <div class="tools wtools"><div class="seg" role="group" aria-label="Order"><button type="button" data-sort="route" aria-pressed="${wui.sort === 'route'}">Route order</button><button type="button" data-sort="miss" aria-pressed="${wui.sort === 'miss'}">Most missing</button></div>
+      <button type="button" class="seg wneed" data-need aria-pressed="${wui.need}"><span>${wui.need ? '✓ ' : ''}Missing only</span></button>
+      <input class="search" id="wq" type="search" placeholder="Find a place or Pokémon" autocomplete="off" value="${esc(wui.q)}"></div>
+    <div class="wlist">${cards.map(card).join('') || '<p class="empty">Nothing matches.</p>'}${restHtml}</div>`;
+  window.scrollTo(0, y); mapPanelInit(d);
+}
+// map screenshots: stored in this browser (IndexedDB), one per dex
+const IDB = { db: null };
+function idb(){ return IDB.db || (IDB.db = new Promise((res, rej) => { try { const r = indexedDB.open('origin-dex-maps', 1); r.onupgradeneeded = () => r.result.createObjectStore('maps'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch(e){ rej(e); } })); }
+async function mapGet(id){ try { const db = await idb(); return await new Promise(res => { const q = db.transaction('maps').objectStore('maps').get(id); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); } catch(e){ return null; } }
+async function mapPut(id, blob){ try { const db = await idb(); await new Promise((res, rej) => { const t = db.transaction('maps', 'readwrite'); blob ? t.objectStore('maps').put(blob, id) : t.objectStore('maps').delete(id); t.oncomplete = res; t.onerror = () => rej(t.error); }); return true; } catch(e){ return false; } }
+async function mapPanelInit(d){
+  const th = $('wmthumb'), del = $('wmdel'), file = $('wmfile'); if (!th) return;
+  const show = async () => { const b = await mapGet(d.id); if (!$('wmthumb')) return; del.hidden = !b;
+    if (!b){ th.innerHTML = ''; return; } const u = URL.createObjectURL(b);
+    th.innerHTML = `<button type="button" class="wmimg" aria-label="Open map"><img alt="Map" src="${u}"></button>`; th.firstChild.onclick = () => openMap(d, u); };
+  file.onchange = async () => { const f = file.files[0]; if (!f) return; const ok = await mapPut(d.id, f);
+    if (!ok) $('wmt-msg') || th.insertAdjacentHTML('afterend', '<span class="hint" id="wmt-msg">This browser wouldn’t save the image.</span>'); show(); file.value = ''; };
+  del.onclick = async () => { await mapPut(d.id, null); show(); };
+  show();
+}
+function openMap(d, url){
+  const body = $('d-body'); detailFor = '__map'; ovShow(); document.body.style.overflow = 'hidden'; $('detail').querySelector('.dsheet').classList.add('wide');
+  body.innerHTML = `<div class="dhead"><div><div class="eyebrow">${esc(dexTitle(d))}</div><h2 id="d-name">Map</h2></div></div>
+    <div class="row"><button type="button" class="more" data-z="-1">−</button><button type="button" class="more" data-z="1">+</button><span class="hint">Drag to move around.</span></div>
+    <div class="mapview"><img alt="Map" src="${url}" style="width:100%"></div>`;
+  let z = 100; const img = body.querySelector('img');
+  body.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { z = Math.max(50, Math.min(500, z + (+b.dataset.z) * 50)); img.style.width = z + '%'; });
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; ui.tab = b.dataset.t; window.scrollTo(0, 0); render(); });
+$('world').addEventListener('click', e => {
+  const d = byId[ui.dex]; if (!d) return;
+  const chk = e.target.closest('.wchk');
+  if (chk){ e.preventDefault(); const set = S(d), k = chk.dataset.k; set.has(k) ? set.delete(k) : set.add(k); markDirty(d.id); renderWorld(d); renderSide(); renderMetersOnly(d); renderBar(); return; }
+  const so = e.target.closest('[data-sort]'); if (so){ wui.sort = so.dataset.sort; return renderWorld(d); }
+  if (e.target.closest('[data-need]')){ wui.need = !wui.need; return renderWorld(d); }
+  const go = e.target.closest('[data-go]'); if (go){ (wopen[d.id] || (wopen[d.id] = new Set())).add(go.dataset.go); wui.q = ''; wui.need = false; renderWorld(d).then(() => { const t = [...document.querySelectorAll('.wloc')].find(x => x.dataset.loc === go.dataset.go); if (t) t.scrollIntoView({ block: 'start' }); }); } });
+$('world').addEventListener('toggle', e => { const l = e.target.closest && e.target.closest('.wloc'); const d = byId[ui.dex]; if (!l || !d) return;
+  const o = wopen[d.id] || (wopen[d.id] = new Set()); l.open ? o.add(l.dataset.loc) : o.delete(l.dataset.loc); }, true);
+$('world').addEventListener('input', e => { if (e.target.id !== 'wq') return; wui.q = e.target.value; const d = byId[ui.dex], pos = e.target.selectionStart; renderWorld(d).then(() => { const i = $('wq'); if (i){ i.focus(); i.setSelectionRange(pos, pos); } }); });
 
 // ---------- events ----------
 $('gennav').addEventListener('click', e => { const b = e.target.closest('[data-gen]'); if (b) openGen(b.dataset.gen); });
@@ -345,13 +469,15 @@ const VX = { red:['R','#E3350D','#fff'], blue:['B','#2E62D9','#fff'], gold:['G',
   'lets-go-pikachu':['LGP','#F7D02C','#1d1600'], 'lets-go-eevee':['LGE','#A0522D','#fff'],
   sword:['Sw','#00A1E9','#fff'], shield:['Sh','#E4007F','#fff'], 'the-isle-of-armor-sword':['Sw','#00A1E9','#fff'], 'the-isle-of-armor-shield':['Sh','#E4007F','#fff'],
   'the-crown-tundra-sword':['Sw','#00A1E9','#fff'], 'the-crown-tundra-shield':['Sh','#E4007F','#fff'],
-  'brilliant-diamond':['BD','#3B8FD9','#fff'], 'shining-pearl':['SP','#E58EB8','#1d0a12'] };
+  'brilliant-diamond':['BD','#3B8FD9','#fff'], 'shining-pearl':['SP','#E58EB8','#1d0a12'],
+  yellow:['Y','#F2C230','#1d1600'], crystal:['C','#5BC0DE','#06222b'], platinum:['Pt','#8E9BAE','#fff'], colosseum:['Co','#6B3FA0','#fff'], xd:['XD','#3A2A7A','#fff'],
+  'legends-arceus':['LA','#4B6B8A','#fff'], 'scarlet-violet':['SV','#C2410C','#fff'], 'legends-za':['ZA','#0F766E','#fff'] };
 const VXN = { red:'Red', blue:'Blue', gold:'Gold', silver:'Silver', ruby:'Ruby', sapphire:'Sapphire', emerald:'Emerald', firered:'FireRed', leafgreen:'LeafGreen',
   diamond:'Diamond', pearl:'Pearl', heartgold:'HeartGold', soulsilver:'SoulSilver', black:'Black', white:'White', 'black-2':'Black 2', 'white-2':'White 2',
   x:'X', y:'Y', 'omega-ruby':'Omega Ruby', 'alpha-sapphire':'Alpha Sapphire', sun:'Sun', moon:'Moon', 'ultra-sun':'Ultra Sun', 'ultra-moon':'Ultra Moon',
   'lets-go-pikachu':"Let's Go Pikachu", 'lets-go-eevee':"Let's Go Eevee", sword:'Sword', shield:'Shield', 'the-isle-of-armor-sword':'Sword (Isle of Armor)',
   'the-isle-of-armor-shield':'Shield (Isle of Armor)', 'the-crown-tundra-sword':'Sword (Crown Tundra)', 'the-crown-tundra-shield':'Shield (Crown Tundra)',
-  'brilliant-diamond':'Brilliant Diamond', 'shining-pearl':'Shining Pearl' };
+  'brilliant-diamond':'Brilliant Diamond', 'shining-pearl':'Shining Pearl', yellow:'Yellow', crystal:'Crystal', platinum:'Platinum', colosseum:'Colosseum', xd:'XD' };
 function vxTag(d, k){ const t = (d.vx || {})[k]; if (!t) return '';
   return `<span class="vx">${t.map(v => { const [ab, bg, fg] = VX[v] || [v, '#888', '#fff']; return `<i style="background:${bg};color:${fg}" title="${esc(VXN[v] || v)} exclusive">${ab}</i>`; }).join('')}</span>`; }
 // how-to-get icons (lower-left of each box): letters come from the data build
@@ -518,7 +644,7 @@ window.addEventListener('popstate', e => {
 function apply(){ const s = top();
   if (!s.ov && !$('detail').hidden) hideSheet();
   if (ui.view === s.view && ui.gen === (s.gen || null) && ui.dex === (s.dex || null)) return;
-  ui.view = s.view; ui.gen = s.gen || null; ui.dex = s.dex || null; ui.confirm = null; ui.q = ''; $('q').value = ''; $('key').open = false;
+  ui.view = s.view; ui.gen = s.gen || null; ui.dex = s.dex || null; ui.tab = 'boxes'; ui.confirm = null; ui.q = ''; $('q').value = ''; $('key').open = false;
   if (ui.dex) ui.last = ui.dex; saveUi(); render(); window.scrollTo(0, 0); }
 function go(s, replace){ if (replace){ stack[stack.length - 1] = s; hReplace(); } else { stack.push(s); hPush(); } apply(); }
 function openGen(id){ if (!$('detail').hidden) closeDetail();
